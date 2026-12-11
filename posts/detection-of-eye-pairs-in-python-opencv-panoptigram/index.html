@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1c1d1f">
+  <meta name="description" content="The “Panoptigram” is inspired by Foucault’s Panopticon and selfies on social media. In nearly all selfies, the subject is directly staring into the camera (take a look at the Selfiexploratory). We seek to visualize the selfie by only focusing on the pair of ey">
+  <title>Detection of eye pairs in Python OpenCV (Panoptigram) — Mehrdad Yazdani</title>
+  <link rel="canonical" href="https://myazdani.github.io/posts/detection-of-eye-pairs-in-python-opencv-panoptigram/">
+  <link rel="alternate" type="application/rss+xml" title="Mehrdad Yazdani: Quickly Noted" href="/feed.xml">
+  <link rel="stylesheet" href="/assets/blog.css">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Detection of eye pairs in Python OpenCV (Panoptigram) — Mehrdad Yazdani">
+  <meta property="og:description" content="The “Panoptigram” is inspired by Foucault’s Panopticon and selfies on social media. In nearly all selfies, the subject is directly staring into the camera (take a look at the Selfiexploratory). We seek to visualize the selfie by only focusing on the pair of ey">
+  <meta property="og:url" content="https://myazdani.github.io/posts/detection-of-eye-pairs-in-python-opencv-panoptigram/">
+  <meta property="og:site_name" content="Mehrdad Yazdani: Quickly Noted">
+  <meta property="article:published_time" content="2014-05-17T23:53:50+00:00"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Detection of eye pairs in Python OpenCV (Panoptigram)","description":"The “Panoptigram” is inspired by Foucault’s Panopticon and selfies on social media. In nearly all selfies, the subject is directly staring into the camera (take a look at the Selfiexploratory). We seek to visualize the selfie by only focusing on the pair of ey","datePublished":"2014-05-17","author":{"@type":"Person","name":"Mehrdad Yazdani","url":"https://myazdani.github.io/about/"},"mainEntityOfPage":"https://myazdani.github.io/posts/detection-of-eye-pairs-in-python-opencv-panoptigram/"}</script>
+  <script src="/assets/blog.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header wrap">
+    <a class="wordmark" href="/" aria-label="Mehrdad Yazdani, home">Mehrdad Yazdani</a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="/" aria-current="page">Notes</a>
+      <a href="/about/" >About</a>
+    </nav>
+  </header>
+  <main id="main" class="wrap"><a class="back-link" href="/"><span aria-hidden="true">←</span> All notes</a>
+<article><header class="article-header"><div class="eyebrow">Archive</div><h1>Detection of eye pairs in Python OpenCV (Panoptigram)</h1><div class="article-meta"><span>By Mehrdad Yazdani</span><span class="meta-divider" aria-hidden="true"></span><time datetime="2014-05-17T23:53:50+00:00">May 17, 2014</time><span class="meta-divider" aria-hidden="true"></span><span>2 min read</span></div><div class="post-meta"></div></header>
+<div class="article-body">
+<p>The &#8220;Panoptigram&#8221; is inspired by Foucault&#8217;s <a href="http://en.wikipedia.org/wiki/Panopticism">Panopticon</a> and <a href="http://selfiecity.net">selfies on social media</a>. In nearly all selfies, the subject is directly staring into the camera (take a look at the <a href="http://selfiecity.net/selfiexploratory/">Selfiexploratory</a>). We seek to visualize the selfie by only focusing on the pair of eyes in the image and ignore the rest. We crop out the eyes using the Python OpenCV wrapper and show two visualizations in this post. </p>
+<p>In addition to face classification, one of the cascade classifiers available in the Python OpenCV wrapper is the pair of eye classifier. You can most likely find this classifier in the data/haarcascades/haarcascade_mcs_eyepair_big.xml directory where you installed OpenCV.</p>
+<p>The following is a montage of the pairs of eyes found in the <a href="http://vis-www.cs.umass.edu/lfw/">Labeled Faces in the Wild</a> face database provided by UMass Amherst.</p>
+<p><a href="https://crude2refined.wordpress.com/wp-content/uploads/2014/05/faceset_eyes.jpg"><img loading="lazy" width="650" height="731" id="i-165" class="size-full wp-image aligncenter" src="https://crude2refined.wordpress.com/wp-content/uploads/2014/05/faceset_eyes.jpg?w=650" alt="Image" srcset="https://crude2refined.wordpress.com/wp-content/uploads/2014/05/faceset_eyes.jpg?w=650 650w, https://crude2refined.wordpress.com/wp-content/uploads/2014/05/faceset_eyes.jpg?w=1300 1300w, https://crude2refined.wordpress.com/wp-content/uploads/2014/05/faceset_eyes.jpg?w=133 133w, https://crude2refined.wordpress.com/wp-content/uploads/2014/05/faceset_eyes.jpg?w=267 267w, https://crude2refined.wordpress.com/wp-content/uploads/2014/05/faceset_eyes.jpg?w=768 768w, https://crude2refined.wordpress.com/wp-content/uploads/2014/05/faceset_eyes.jpg?w=910 910w" sizes="auto, (max-width: 650px) 100vw, 650px" /></a></p>
+<p>This data set has over 13K faces but the OpenCV eye pair detector found roughly 8.5K eye pairs, however it appears from the Montage that there are very &#8220;zero&#8221; false positives). </p>
+<p>We can also use OpenCV&#8217;s videoWriter() to make video from these frames:</p>
+<p><div class="embed-vimeo" style="text-align: center;"><iframe src="https://player.vimeo.com/video/95570421" width="600" height="338" frameborder="0" webkitallowfullscreen mozallowfullscreen allowfullscreen></iframe></div></p>
+<p>All the source code for the Panoptigram project are available on <a href="https://github.com/myazdani/panoptigram">github</a>. </p>
+<p class="source-note">Originally published on <a href="https://crude2refined.wordpress.com/2014/05/17/detection-of-eye-pairs-in-python-opencv-panoptigram/">Refined Computing</a>.</p><div class="article-end"><a href="/">← Back to all notes</a><button class="copy-link" type="button" data-copy-link>Copy link</button></div><span class="copy-status" role="status" aria-live="polite"></span></div></article></main>
+  <footer class="site-footer wrap">
+    <span>© 2026 Mehrdad Yazdani</span>
+    <span><a href="/feed.xml">RSS feed <span aria-hidden="true">↗</span></a><span class="footer-dot" aria-hidden="true">·</span><a href="https://github.com/myazdani/myazdani.github.io">Source <span aria-hidden="true">↗</span></a></span>
+  </footer>
+</body>
+</html>

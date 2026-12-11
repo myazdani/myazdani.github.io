@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1c1d1f">
+  <meta name="description" content="The problem: you want to compute distances or you want to do a regression of some sort but your data is not numeric; it is words. How do we turn words into numbers so we can make computations? The aim of this post: give an overview of effective methods availab">
+  <title>Crash 💥 notes for word embeddings, word2vec, GloVe, and all that — Mehrdad Yazdani</title>
+  <link rel="canonical" href="https://myazdani.github.io/posts/crash-notes-for-word-embeddings-word2vec-glove-and-all-that/">
+  <link rel="alternate" type="application/rss+xml" title="Mehrdad Yazdani: Quickly Noted" href="/feed.xml">
+  <link rel="stylesheet" href="/assets/blog.css">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Crash 💥 notes for word embeddings, word2vec, GloVe, and all that — Mehrdad Yazdani">
+  <meta property="og:description" content="The problem: you want to compute distances or you want to do a regression of some sort but your data is not numeric; it is words. How do we turn words into numbers so we can make computations? The aim of this post: give an overview of effective methods availab">
+  <meta property="og:url" content="https://myazdani.github.io/posts/crash-notes-for-word-embeddings-word2vec-glove-and-all-that/">
+  <meta property="og:site_name" content="Mehrdad Yazdani: Quickly Noted">
+  <meta property="article:published_time" content="2022-10-22T03:07:15+00:00"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Crash 💥 notes for word embeddings, word2vec, GloVe, and all that","description":"The problem: you want to compute distances or you want to do a regression of some sort but your data is not numeric; it is words. How do we turn words into numbers so we can make computations? The aim of this post: give an overview of effective methods availab","datePublished":"2022-10-22","author":{"@type":"Person","name":"Mehrdad Yazdani","url":"https://myazdani.github.io/about/"},"mainEntityOfPage":"https://myazdani.github.io/posts/crash-notes-for-word-embeddings-word2vec-glove-and-all-that/"}</script>
+  <script src="/assets/blog.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header wrap">
+    <a class="wordmark" href="/" aria-label="Mehrdad Yazdani, home">Mehrdad Yazdani</a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="/" aria-current="page">Notes</a>
+      <a href="/about/" >About</a>
+    </nav>
+  </header>
+  <main id="main" class="wrap"><a class="back-link" href="/"><span aria-hidden="true">←</span> All notes</a>
+<article><header class="article-header"><div class="eyebrow">Archive</div><h1>Crash 💥 notes for word embeddings, word2vec, GloVe, and all that</h1><div class="article-meta"><span>By Mehrdad Yazdani</span><span class="meta-divider" aria-hidden="true"></span><time datetime="2022-10-22T03:07:15+00:00">October 22, 2022</time><span class="meta-divider" aria-hidden="true"></span><span>10 min read</span></div><div class="post-meta"></div></header>
+<div class="article-body">
+<p class="wp-block-paragraph"><strong>The problem:</strong> you want to compute distances or you want to do a regression of some sort but your data is not numeric; it is words. How do we turn words into numbers so we can make computations?</p>
+
+
+
+<p class="wp-block-paragraph"><strong>The aim of this post:</strong> give an overview of effective methods available for converting words into numbers so you can compute your heart out.</p>
+
+
+
+<p class="wp-block-paragraph">We will start with background and easy stuff first.</p>
+
+
+
+<h2 class="wp-block-heading"><strong><em>Easy</em></strong><strong>: comparing numbers</strong></h2>
+
+
+
+<p class="wp-block-paragraph">Say we have a bunch of numbers and we assign a variable to each number:</p>
+
+
+
+<div class="wp-block-group"><div class="wp-block-group__inner-container is-layout-flow wp-block-group-is-layout-flow">
+<pre class="wp-block-preformatted">X = 3.14, Y = 2.71, Z = 42</pre>
+</div></div>
+
+
+
+<p class="wp-block-paragraph">X is more similar to Y than to Z because diff(X,Y) = |3.14 &#8211; 2.71| is smaller than diff(X,Z) = |3.14 &#8211; 42|. <em>Easy.</em> </p>
+
+
+
+<h2 class="wp-block-heading"><strong><em>Easy</em></strong><strong>: comparing vectors</strong></h2>
+
+
+
+<p class="wp-block-paragraph">Say we have a bunch of 2d vectors and we assign a variable to each vector:</p>
+
+
+
+<p class="wp-block-paragraph">X = [1, 0]</p>
+
+
+
+<p class="wp-block-paragraph">Y = [1, 2]</p>
+
+
+
+<p class="wp-block-paragraph">Z = [9, 2]</p>
+
+
+
+<p class="wp-block-paragraph">This case is a little trickier than comparing numbers and people have come up with different ways of computing diff(X, Y) for vectors for thousands of years. For our purposes the Euclidean distance is good enough and again we see that diff(X,Y) &lt; diff(X, Z). Again, this<em> </em>is <em>easy.</em></p>
+
+
+
+<h2 class="wp-block-heading"><strong><em>Hard</em></strong><strong>: comparing words</strong></h2>
+
+
+
+<p class="wp-block-paragraph">But what if we want to compare words?<br></p>
+
+
+
+<p class="wp-block-paragraph">X = “cat”</p>
+
+
+
+<p class="wp-block-paragraph">Y = “lion”</p>
+
+
+
+<p class="wp-block-paragraph">Z = “chat”</p>
+
+
+
+<p class="wp-block-paragraph">This is a lot more challenging. We can intuitively agree that X and Y are more similar (both have to do with animals), but how do we compute this similarity? How do we do something quantitative?</p>
+
+
+
+<h2 class="wp-block-heading"><strong><em>Bad Solutions</em></strong><strong>: edit distance and one-hot-encoding</strong></h2>
+
+
+
+<p class="wp-block-paragraph">One approach for measuring distance between two strings is to use the &#8220;edit&#8221; distance, that is count the number of edits needed to match two strings. The edit distance fails miserably for the previous example, because the edit distance between “chat” and “cat” is smaller than the edit distance between “cat” and “lion”! You can check edit distances online <a href="https://planetcalc.com/1721/">here</a>. Edit distances work OK for fixing typos but don’t work for the kind of similarity we want.</p>
+
+
+
+<p class="wp-block-paragraph">The other approach is to convert each term into a “one-hot-vector” (one description is <a href="https://chrisalbon.com/images/machine_learning_flashcards/One-Hot_Encoding_print.png">here</a>). Again this approach wont work for us: the one-hot-vectors for each of these terms are “equally” dissimilar and so we are not capturing the notion that diff(X,Y) &lt; diff(X, Z).&nbsp;</p>
+
+
+
+<p class="wp-block-paragraph">Another problem with one-hot-vectors is their length/dimension depends on the number of terms you have in your dataset. In our toy example we only have 3 terms so the dimension of each vector is 3. But you can imagine in English there can be millions of terms so we would have these giant million dimensional vectors. Of course, they would be super sparse (one hot encoded after all), but the notion of distance is still not captured.&nbsp;</p>
+
+
+
+<p class="wp-block-paragraph">One-hot-vectors are OK for data mining applications, but don’t work for dealing with natural language and all the implicit knowledge humans have placed in them.&nbsp;</p>
+
+
+
+<h2 class="wp-block-heading"><strong><em>Standard Solution</em></strong><strong>: dense vector representation AKA embeddings</strong></h2>
+
+
+
+<p class="wp-block-paragraph">A popular approach is to assign a “dense” vector to each term in your dataset. So for example we could do something like this:</p>
+
+
+
+<p class="wp-block-paragraph">X = “cat” &nbsp; →&nbsp; [1, 0]</p>
+
+
+
+<p class="wp-block-paragraph">Y = “lion”&nbsp; →&nbsp; [1, 2]&nbsp;&nbsp;</p>
+
+
+
+<p class="wp-block-paragraph">Z = “chat” →&nbsp; [9, 2]</p>
+
+
+
+<p class="wp-block-paragraph">Now if we apply the Euclidean distance on these vectors we see diff(X,Y) &lt; dif(X, Z) as we expect.</p>
+
+
+
+<p class="wp-block-paragraph">❗️❗️❗️<em>Of course the challenge is how do we come up with these vectors!!! </em>❗️❗️❗️</p>
+
+
+
+<p class="wp-block-paragraph">To come up with these vectors, we have to ask wow do we know two words have similar meanings? The <a href="https://image1.slideserve.com/1828415/distributional-semantics-l.jpg">distributional semantics hypothesis</a> from linguistics tells us words that appear in the same sentence/paragraph/article/book are similar because they are within the same context. How can we apply this hypothesis?&nbsp;</p>
+
+
+
+<p class="wp-block-paragraph">If words that appear close together, say in the same sentence or document, then the vectors that are assigned to those words should also be similar. As an example, take these two sentences:</p>
+
+
+
+<p class="wp-block-paragraph">Sentence 1: Today we will discuss why the <strong>lion</strong> and the <strong>cat</strong> are both in the same family.</p>
+
+
+
+<p class="wp-block-paragraph">Sentence 2: Let’s have a <strong>chat</strong> later today.</p>
+
+
+
+<p class="wp-block-paragraph">You see that “lion” and “cat” are in the same sentence. This means whatever vector we assign to them needs to have a small distance. The word “chat” on the other hand is in a completely different sentence.&nbsp;</p>
+
+
+
+<p class="wp-block-paragraph">One design choice we have to make is the length of the “window” to consider words to be similar. In the previous example the window length was the entire sentence. It could also be a whole paragraph or document or a smaller sized context window. For example, here is a 5-word context window based on the previous sentences:</p>
+
+
+
+<p class="wp-block-paragraph">5-word-context a: [the, <strong>lion</strong>, and, the, <strong>cat</strong>]&nbsp;</p>
+
+
+
+<p class="wp-block-paragraph">5-word-context b: [have, a, <strong>chat</strong>, later, today]</p>
+
+
+
+<p class="wp-block-paragraph">Again we see because “lion” and “cat” appear in the same 5-word context they should have close distance together and be far.</p>
+
+
+
+<p class="wp-block-paragraph">The process of finding vectors that are close in the same context/sentence/doc/etc is the process of optimizing and objective function AKA “training.” The standard approach is to assign random vectors to each word to start with, then go through a large corpus and iteratively update these vectors so that words that appear in the same context are close and words that are in different contexts are far. There are numerous ways of defining the objective function and training procedure and these differences lend themselves to different algorithms such as word2vec and GloVe.</p>
+
+
+
+<p class="wp-block-paragraph">Which objective is best? Empirically it seems the differences between training objectives are not so significant with a large enough corpus. In fact, we can further view all these algorithms of variants of solving a matrix factorization problem and this excellent <a href="https://www.aclweb.org/anthology/Q15-1016/">paper</a> shows this view. In the end, what matters is having a good corpus and carefully selecting hyperparameters. For example, should we de-emphasize common words like “the” and if so by how much?”&nbsp;</p>
+
+
+
+<p class="wp-block-paragraph">But how do we know we have found good vectors? The best way to evaluate the vectors is evaluating on the downstream task that matters in your application. After all, we don’t want to just convert words into numbers for fun. We have a computational task we are trying to solve and we need to convert the words into numbers so we can solve the task.&nbsp;</p>
+
+
+
+<p class="wp-block-paragraph">For example, your task might be to classify if a word is an animal or not. In that case you take a bunch of words that are animals and a bunch of words that are not animals, convert them to vectors, and then build a binary classifier.</p>
+
+
+
+<h2 class="wp-block-heading"><strong><em>TLDR</em></strong><strong>: Show me the code</strong></h2>
+
+
+
+<p class="wp-block-paragraph">Lots of options; we recommend <a href="https://spacy.io/usage/vectors-similarity">SpaCy</a> due to its popularity and wide usage:</p>
+
+
+
+<figure class="wp-block-table"><table><tbody><tr><td>import spacy<br><br>nlp = spacy.load(&#8220;en_core_web_lg&#8221;)<br>doc = nlp(&#8220;dog cat banana afskfsd&#8221;)<br>vec = doc.vector</td></tr></tbody></table></figure>
+
+
+
+<p class="wp-block-paragraph"><em>And that’s it.</em></p>
+
+
+
+<h2 class="wp-block-heading"><strong><em>But wait, there is more! </em>The cosine distance</strong></h2>
+
+
+
+<p class="wp-block-paragraph">So far we have discussed using the Euclidean distance to measure the distance between two vectors. Empirically people often find that the cosine distance is better when used in the context. The nice thing about the cosine distance is that it doesn’t care about the magnitude of the vector, just its direction. This is a nice feature because often the magnitude of the word vector has more to do with how often the vector for the word is updated. The number of updates depends on how often the word occurs in the corpus and less to do with the meaning of the word itself.</p>
+
+
+
+<p class="wp-block-paragraph">Since we don’t want the word frequency to affect the distance, the cosine distance is perfect. How do we calculate the cosine distance?&nbsp;</p>
+
+
+
+<p class="wp-block-paragraph">Sure, there is the cosine distance formula but another equivalent way is to first L2 normalize the vectors and then apply the Euclidean distance. This is because for vectors that have a normal magnitude of 1.0 the Euclidean distance and cosine distance is equivalent (up to a constant). </p>
+
+
+
+<p class="wp-block-paragraph">This means if you L2 normalize the word vectors, you can pretty much use standard KNN libraries with the default distance metric they have.&nbsp;</p>
+
+
+
+<h2 class="wp-block-heading"><strong><em>But wait, there is more! </em></strong><strong>Beyond single words</strong></h2>
+
+
+
+<p class="wp-block-paragraph">So far our discussion has been limited to single words. But what if we have a string with multiple words such as “the wild fierce lion.” The SpaCy code example previously dealt with this case gracefully, but what is SpaCy doing underneath the scenes?</p>
+
+
+
+<p class="wp-block-paragraph">Each of the words [“the”, “wild”, “fierce”, “lion”] have their own vectors but of course “the wild fierce lion” is not a word so we have no vector? What to do?</p>
+
+
+
+<p class="wp-block-paragraph">A common approach is to take the vector for each of the words and then <em>average</em> the vectors for the entire phrase. In other words, to get the vector for the phrase “the wild fierce lion” we take average all the vectors for the words [“the”, “wild”, “fierce”, “lion”]. After we take the average, we can then L2 normalize and use the Euclidean distance as usual.</p>
+
+
+
+<p class="wp-block-paragraph">Besides the naive average, we could also do a “weighted” average if we know certain terms are more relevant for our task. For example, the word “the” might not be so interesting for us so we could give it less weight. Another more data-driven approach for weighting terms would be to use <a href="https://en.wikipedia.org/wiki/Tf%E2%80%93idf">TF-IDF</a> weightings that you can calculate from the corpus&nbsp;</p>
+
+
+
+<p class="wp-block-paragraph">As usual, to know whether the naive average or a TF-IDF weighted average (or something else) depends on the downstream task you are working on needs proper evaluation.&nbsp;</p>
+
+
+
+<h2 class="wp-block-heading"><strong><em>Drawbacks and limitations: </em></strong><strong>Long phrases and OOV</strong></h2>
+
+
+
+<p class="wp-block-paragraph">Remarkably the average or weighted average of vectors in a string works great in practice as long as the phrase is short. But if your string has a lot of words, like a full sentence or a paragraph or a document, then the averaging method starts to degrade. In these cases you may want to apply some tricks, such as splitting the string into three parts: beginning, middle, and end. Then apply the average vector method for each of these three parts and concatenate the three vectors.&nbsp;</p>
+
+
+
+<p class="wp-block-paragraph">What if you have a string with a term that is out-of-vocabulary (OOV)? The easy solution might be to ignore it, but depending on your application this could be detrimental. The best solution would be to randomly initialize the OOV term and update its values using the objective function used for training on a corpus that contains the OOV term.&nbsp; But you may face a situation where you do not <em>have</em> a new corpus that has the OOV term.&nbsp;</p>
+
+
+
+<p class="wp-block-paragraph">An easy solution is to “label” the OOV term based on terms that are in vocabulary. It’s best to demonstrate this with an example.&nbsp;&nbsp;</p>
+
+
+
+<p class="wp-block-paragraph">Say you come across a new term that is OOV: “7UP.”&nbsp;&nbsp;</p>
+
+
+
+<p class="wp-block-paragraph">7UP is a sugary drink that is similar to other sodas such as Sprite, Pepsi, and Coke. We could approximate “7UP” by taking the average word vectors of sugary drink words like “pepsi”, “sprite”, “coke” and “soda.” Here is in code what this looks like (full code <a href="https://colab.research.google.com/gist/myazdani/21d974c98e9111e28763b1b5c33990f5/approximate-7up-embedding.ipynb">here</a>)&nbsp;</p>
+
+
+<p><code>Approximate "7-UP" with a combination of other sugary drinks<br />
+sugary_drinks = ["pepsi", "sprite", "coke", "soda"]</code></p>
+<p><code></code><code></code><span style="background-color:#f0f0f0;color:#1e1e1e;font-family:Menlo, Consolas, monaco, monospace;font-size:14px;">sevenup_hat = np.mean([w2vec(drink) for drink in sugary_drinks], axis = 0)</span></p>
+
+
+<h2 class="wp-block-heading">Even better: Transformers in HuggingFace</h2>
+
+
+
+<p class="wp-block-paragraph">To go beyond just words and get the full context of a sentence, the word embeddings won&#8217;t work so nice. Fortunately, transformers take these word embeddings and produce new embeddings that capture the context of a word within the given sentence. </p>
+
+
+
+<p class="wp-block-paragraph">How to get your hands on these beasts? <a href="https://huggingface.co/docs/transformers/index">HuggingFace</a> provides simple APIs to get the full embeddings of sentences which you can then use in the downstream task you actually care for. Transform away. </p>
+<p class="source-note">Originally published on <a href="https://crude2refined.wordpress.com/2022/10/22/crash-%f0%9f%92%a5-notes-for-word-embeddings-word2vec-glove-and-all-that/">Refined Computing</a>.</p><div class="article-end"><a href="/">← Back to all notes</a><button class="copy-link" type="button" data-copy-link>Copy link</button></div><span class="copy-status" role="status" aria-live="polite"></span></div></article></main>
+  <footer class="site-footer wrap">
+    <span>© 2026 Mehrdad Yazdani</span>
+    <span><a href="/feed.xml">RSS feed <span aria-hidden="true">↗</span></a><span class="footer-dot" aria-hidden="true">·</span><a href="https://github.com/myazdani/myazdani.github.io">Source <span aria-hidden="true">↗</span></a></span>
+  </footer>
+</body>
+</html>

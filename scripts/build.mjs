@@ -22,7 +22,7 @@ for (const file of (await readdir(resolve(root, '_posts'))).sort()) {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(meta.date) || Number.isNaN(Date.parse(meta.date))) throw new Error(`${file}: invalid date`);
   if (posts.some(p => p.slug === meta.slug)) throw new Error(`Duplicate slug: ${meta.slug}`);
   const words = match[2].replace(/<[^>]*>/g, '').split(/\s+/).length;
-  const post = { ...meta, markdown:match[2], html:marked.parse(match[2], { gfm:true }), url:`/posts/${meta.slug}/`, minutes:Math.max(2, Math.ceil(words / 210)) };
+  const post = { ...meta, markdown:match[2], html:meta.format==='html'?match[2]:marked.parse(match[2], { gfm:true }), url:`/posts/${meta.slug}/`, minutes:Math.max(2, Math.ceil(words / 210)) };
   posts.push(post);
 }
 posts.sort((a, b) => b.date.localeCompare(a.date) || a.slug.localeCompare(b.slug));
@@ -33,9 +33,9 @@ const render = (body, { title='Notes & explorations — Mehrdad Yazdani', desc=d
 const outputs = new Map();
 const output = (path, content) => outputs.set(path, content);
 const tags = post => post.tags.map(tag => `<span class="tag">${escape(tag)}</span>`).join(' ');
-const cards = posts.map(post => `<article class="post-card${post.preview?'':' post-card-text'}">
+const cardsFor = cardPosts => cardPosts.map(post => `<article class="post-card${post.preview?'':' post-card-text'}">
   <div class="post-card-copy">
-    <div class="post-meta"><time datetime="${post.date}">${formatDate(post.date)}</time><span class="meta-divider" aria-hidden="true"></span><span>${post.minutes} min read</span></div>
+    <div class="post-meta"><time datetime="${post.publishedAt || post.date}">${formatDate(post.date)}</time><span class="meta-divider" aria-hidden="true"></span><span>${post.minutes} min read</span></div>
     <h3><a href="${post.url}">${escape(post.title)}</a></h3>
     ${post.subtitle?`<p class="card-subtitle">${escape(post.subtitle)}</p>`:''}
     <p class="card-description">${escape(post.description)}</p>
@@ -43,22 +43,25 @@ const cards = posts.map(post => `<article class="post-card${post.preview?'':' po
   </div>
   ${post.preview?`<a class="post-card-visual" href="${post.url}" aria-label="Read ${escape(post.title)}"><img src="${escape(post.preview)}" alt="${escape(post.preview_alt || post.title)}" width="600" height="350" fetchpriority="high"></a>`:''}
 </article>`).join('\n');
-output('index.html', render(`<section class="home-intro" aria-labelledby="home-title"><div class="eyebrow">A personal notebook</div><h1 id="home-title">Notes &amp; explorations.</h1><p>Working through questions about markets, machine learning, and data. With charts you can explore for yourself.</p></section>
-<section aria-labelledby="latest-title"><div class="section-label"><h2 id="latest-title">Latest writing</h2><span>${posts.length} ${posts.length===1?'post':'posts'}</span></div><div class="post-list">${cards}</div></section>
-<div class="home-note"><p>Part essay, part experiment. Each post brings the explanation and the interactive work together.</p><a href="/about/">About this notebook <span aria-hidden="true">↗</span></a></div>`));
+const featuredPosts = posts.filter(post => !post.legacy);
+const archivePosts = posts.filter(post => post.legacy);
+const archiveRows = archivePosts.map(post => `<article class="archive-row"><time datetime="${post.date}">${formatDate(post.date)}</time><div><h3><a href="${post.url}">${escape(post.title)}</a></h3><p>${escape(post.description)}</p></div><a class="archive-arrow" href="${post.url}" aria-label="Read ${escape(post.title)}">↗</a></article>`).join('\n');
+output('index.html', render(`<section class="home-intro" aria-labelledby="home-title"><h1 id="home-title">Quickly Noted</h1></section>
+<section class="home-writing" aria-label="Recent posts"><div class="post-list">${cardsFor(featuredPosts)}</div></section>
+<section class="archive" aria-labelledby="archive-title"><div class="section-label"><h2 id="archive-title">Archive</h2><span>${archivePosts.length} posts</span></div><div class="archive-list">${archiveRows}</div></section>`, { title:`Quickly Noted | ${name}` }));
 
 for (const post of posts) {
   const schema = { '@context':'https://schema.org', '@type':'BlogPosting', headline:post.title, description:post.description, datePublished:post.date, author:{ '@type':'Person', name, url:base + '/about/' }, mainEntityOfPage:base + post.url };
-  const extra = `<meta property="article:published_time" content="${post.date}T12:00:00-08:00"><script type="application/ld+json">${JSON.stringify(schema).replaceAll('<','\\u003c')}</script>`;
+  const extra = `<meta property="article:published_time" content="${post.publishedAt || `${post.date}T12:00:00-08:00`}"><script type="application/ld+json">${JSON.stringify(schema).replaceAll('<','\\u003c')}</script>`;
   output(`posts/${post.slug}/index.html`, render(`<a class="back-link" href="/"><span aria-hidden="true">←</span> All notes</a>
-<article><header class="article-header"><div class="eyebrow">${escape(post.tags.filter(t=>t!=='Interactive').join(' / '))}${post.tags.includes('Interactive')?' · An interactive essay':''}</div><h1>${escape(post.title)}</h1>${post.subtitle?`<p class="article-subtitle">${escape(post.subtitle)}</p>`:''}<div class="article-meta"><span>By ${name}</span><span class="meta-divider" aria-hidden="true"></span><time datetime="${post.date}">${formatDate(post.date)}</time><span class="meta-divider" aria-hidden="true"></span><span>${post.minutes} min read${post.project?' + interactive':''}</span></div><div class="post-meta">${tags(post)}</div></header>
-<div class="article-body">${post.html}<div class="article-end"><a href="/">← Back to all notes</a><button class="copy-link" type="button" data-copy-link>Copy link</button></div><span class="copy-status" role="status" aria-live="polite"></span></div></article>`, { title:`${post.title} — ${name}`, desc:post.description, path:post.url, type:'article', extra }));
+<article><header class="article-header"><div class="eyebrow">${escape(post.tags.filter(t=>t!=='Interactive').join(' / '))}${post.tags.includes('Interactive')?' · An interactive essay':''}</div><h1>${escape(post.title)}</h1>${post.subtitle?`<p class="article-subtitle">${escape(post.subtitle)}</p>`:''}<div class="article-meta"><span>By ${name}</span><span class="meta-divider" aria-hidden="true"></span><time datetime="${post.publishedAt || post.date}">${formatDate(post.date)}</time><span class="meta-divider" aria-hidden="true"></span><span>${post.minutes} min read${post.project?' + interactive':''}</span></div><div class="post-meta">${post.legacy?'':tags(post)}</div></header>
+<div class="article-body">${post.html}${post.sourceURL?`<p class="source-note">Originally published on <a href="${escape(post.sourceURL)}">Refined Computing</a>.</p>`:''}<div class="article-end"><a href="/">← Back to all notes</a><button class="copy-link" type="button" data-copy-link>Copy link</button></div><span class="copy-status" role="status" aria-live="polite"></span></div></article>`, { title:`${post.title} — ${name}`, desc:post.description, path:post.url, type:'article', extra }));
 }
 
-output('about/index.html', render(`<article class="about"><div class="eyebrow">About this notebook</div><h1>A place to work<br>through a question.</h1><p>I’m Mehrdad Yazdani. This is a collection of notes and interactive explorations about markets, machine learning, and data.</p><p>The goal is to keep the explanation close to the work. A post can include a chart you can inspect, a small experiment, or a link to the underlying code. Sources and assumptions belong alongside the result.</p><p>Existing projects also have standalone pages, so you can open an analysis on its own when you want more room.</p><p><a href="/">Browse the notes →</a><br><a href="https://github.com/myazdani">Find me on GitHub ↗</a><br><a href="/feed.xml">Follow new posts with RSS ↗</a></p></article>`, { title:`About — ${name}`, path:'/about/', active:'about' }));
+output('about/index.html', render(`<article class="about"><h1>About</h1><p>I’m Mehrdad Yazdani. I work on machine learning and related areas.</p><h2>Links</h2><ul><li><a href="https://www.linkedin.com/in/yazdani">linkedin.com/in/yazdani</a></li><li><a href="https://github.com/myazdani">github.com/myazdani</a></li><li><a href="https://myazdani.github.io/tryit/">myazdani.github.io/tryit/</a></li></ul></article>`, { title:`About — ${name}`, path:'/about/', active:'about' }));
 output('404.html', render(`<section class="empty-page"><div class="eyebrow">404 / Page not found</div><h1>This page wandered off.</h1><p>You can find the latest notes and interactive projects on the homepage.</p><a href="/">Back to all notes →</a></section>`, { title:`Page not found — ${name}`, path:'/404.html', active:'' }));
 
-const feedItems = posts.map(post => `<item><title>${escape(post.title)}</title><link>${base}${post.url}</link><guid isPermaLink="true">${base}${post.url}</guid><pubDate>${new Date(post.date+'T20:00:00Z').toUTCString()}</pubDate><description>${escape(post.description)}</description>${post.tags.map(tag=>`<category>${escape(tag)}</category>`).join('')}</item>`).join('\n');
+const feedItems = posts.map(post => `<item><title>${escape(post.title)}</title><link>${base}${post.url}</link><guid isPermaLink="true">${base}${post.url}</guid><pubDate>${new Date(post.publishedAt || post.date+'T12:00:00Z').toUTCString()}</pubDate><description>${escape(post.description)}</description>${post.tags.map(tag=>`<category>${escape(tag)}</category>`).join('')}</item>`).join('\n');
 output('feed.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>${name} — Notes</title><link>${base}/</link><description>${escape(description)}</description><language>en-us</language><atom:link href="${base}/feed.xml" rel="self" type="application/rss+xml"/>${feedItems}</channel></rss>\n`);
 const sitemapPaths = [...new Set(['/','/about/',...posts.map(post=>post.project).filter(path=>path?.startsWith('/')),...posts.map(post=>post.url)])];
 output('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${sitemapPaths.map(path=>`<url><loc>${base}${path}</loc></url>`).join('')}</urlset>\n`);

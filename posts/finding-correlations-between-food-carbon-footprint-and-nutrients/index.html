@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1c1d1f">
+  <meta name="description" content="In this post we look at the relationship between the carbon footprint of foods and their various nutrients. Using a volcano plot we are able to get a quick visual summary of correlations and statistical significance. We further investigate the relationship bet">
+  <title>Finding correlations between food carbon footprint and nutrients — Mehrdad Yazdani</title>
+  <link rel="canonical" href="https://myazdani.github.io/posts/finding-correlations-between-food-carbon-footprint-and-nutrients/">
+  <link rel="alternate" type="application/rss+xml" title="Mehrdad Yazdani: Quickly Noted" href="/feed.xml">
+  <link rel="stylesheet" href="/assets/blog.css">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Finding correlations between food carbon footprint and nutrients — Mehrdad Yazdani">
+  <meta property="og:description" content="In this post we look at the relationship between the carbon footprint of foods and their various nutrients. Using a volcano plot we are able to get a quick visual summary of correlations and statistical significance. We further investigate the relationship bet">
+  <meta property="og:url" content="https://myazdani.github.io/posts/finding-correlations-between-food-carbon-footprint-and-nutrients/">
+  <meta property="og:site_name" content="Mehrdad Yazdani: Quickly Noted">
+  <meta property="article:published_time" content="2016-02-12T23:20:04+00:00"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Finding correlations between food carbon footprint and nutrients","description":"In this post we look at the relationship between the carbon footprint of foods and their various nutrients. Using a volcano plot we are able to get a quick visual summary of correlations and statistical significance. We further investigate the relationship bet","datePublished":"2016-02-12","author":{"@type":"Person","name":"Mehrdad Yazdani","url":"https://myazdani.github.io/about/"},"mainEntityOfPage":"https://myazdani.github.io/posts/finding-correlations-between-food-carbon-footprint-and-nutrients/"}</script>
+  <script src="/assets/blog.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header wrap">
+    <a class="wordmark" href="/" aria-label="Mehrdad Yazdani, home">Mehrdad Yazdani</a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="/" aria-current="page">Notes</a>
+      <a href="/about/" >About</a>
+    </nav>
+  </header>
+  <main id="main" class="wrap"><a class="back-link" href="/"><span aria-hidden="true">←</span> All notes</a>
+<article><header class="article-header"><div class="eyebrow">Archive</div><h1>Finding correlations between food carbon footprint and nutrients</h1><div class="article-meta"><span>By Mehrdad Yazdani</span><span class="meta-divider" aria-hidden="true"></span><time datetime="2016-02-12T23:20:04+00:00">February 12, 2016</time><span class="meta-divider" aria-hidden="true"></span><span>9 min read</span></div><div class="post-meta"></div></header>
+<div class="article-body">
+<p><em>In this post we look at the relationship between the carbon footprint of foods and their various nutrients. Using a volcano plot we are able to get a quick visual summary of correlations and statistical significance. We further investigate the relationship between protein and carbon footprint. As expected, we find that foods high in protein also have high carbon footprint. But the data that we have, courtesy of <a href="http://openfoodfacts.org">OpenFoodFacts</a>, also reveals outliers that warrant additional investigations. An overview of the script for this analysis can be found <a href="https://www.kaggle.com/myazdani/d/openfoodfacts/world-food-facts/carbon-footprint-and-proteins">here</a>. </em></p>
+<p>&nbsp;</p>
+<p>Having just dipped partway through February, many parts of California are experiencing unusually warm weather. In San Diego on February 9th, I recorded a high of 81°F – and it certainly felt like Winter decided to skip Spring and go straight into a hot Summer day. Naturally such unexpected and untimely weather bring up concerns over climate change and global warming. These concerns typically lead to questions as to what countries and citizens can and should do to reduce the impending impacts.</p>
+<p>Of course, those with a scientific bent such as myself posit that the best (if not only) way to understand how our actions/inactions have any impact is to collect loads and loads of data. Stipulating that this is not the sole cause, and questioning whether, in fact, global warming is anthropogenic (primarily caused by humans), is a great step forward.  It provides a chance to ask ourselves &#8220;Are we applying the Scientific Method?&#8221;  Clearly this subject is very complex, so let&#8217;s confine ourselves to talking about the popular topic of the &#8220;carbon footprint.&#8221;</p>
+<p>Since the warming of the planet is likely due to the increase in greenhouse gas emissions, the carbon footprint of our actions and behavior is of vital importance. A simple definition of carbon footprint from <a href="https://en.wikipedia.org/wiki/Carbon_footprint">Wikipedia</a> is “the total set of greenhouse gas emissions caused by an individual, event, organisation, or product expressed as <a href="https://en.wikipedia.org/wiki/Carbon_dioxide_equivalent">Equivalent Carbon Dioxide</a>.” Of course, measuring the true CO2 concentrations of industries and individual behaviors is no simple feat, but if the measuring methodology is consistent and agreed to a set of criterion then we can make reasonable comparisons and progress.</p>
+<p>While it is complicated for organizations, companies, and countries to change their actions, citizens are taking matters in their own hand. The choice of food that we consume for example, is one of the biggest sources of Carbon emissions. A common advice that the media espouses is to avoid beef heavy diets. We explore these ideas further with a recently available data set prepared by <a href="https://www.kaggle.com/openfoodfacts/world-food-facts">Kaggle from Open Food Facts</a>.</p>
+<p>In this post we explore the relationship between various nutrients and the carbon footprint of various foods documented in this dataset. We find a positive correlation between a food’s protein amount and it’s carbon footprint. In other words, the more protein a food item has the more it is likely to have a high carbon footprint. Interestingly, however, our data also reveals a couple of outliers (namely specific brands of dark chocolate) are low in protein, but still have extremely high carbon footprint. In this post we also introduce the so-called <a href="https://en.wikipedia.org/wiki/Volcano_plot_%28statistics%29">Volcano Plot</a> that’s used mostly used in Bioinformatics but really should be used everywhere that has lots of variables.</p>
+<h3>Open Food Data</h3>
+<p>The dataset that we used is from the <a href="http://openfoodfacts.org">Open Food Facts</a> database that was prepared and formatted into a clean CSV file by <a href="https://www.kaggle.com/openfoodfacts/world-food-facts">Kaggle</a>. As described on their site, &#8220;Open Food Facts is a free, open and collaborative database of food products from the entire world.&#8221; People anywhere in the world can contribute to this database by entering new foods they find. This dataset has over has over 65,000 entries (that is, foods) with almost 160 descriptors (fields or variables) for each entry. These variables include nutrition facts (such as sugars and vitamins), the country of origin, brand, and, what we care about here, the carbon footprint of the food item.</p>
+<p>Unfortunately, however, not all the variables have a value and many are missing. In the case of carbon footprint, only 180 food items have non-missing values. Still, 180 is not too small and can hopefully give us some insights into the relationship of various nutrients against carbon footprint.</p>
+<h3>Volcano Plots</h3>
+<p>In this post we are interested in investigating the correlation between a food&#8217;s nutrient and it&#8217;s respective carbon footprint. For example, we can measure the Pearson correlation between protein and carbon footprint using the R function <tt>cor.test</tt>:</p>
+<pre>&gt; res = cor.test(df.carbon$proteins_100g, df.carbon$carbon_footprint_100g)
+&gt; res
+
+	Pearson's product-moment correlation
+
+data:  df.carbon$proteins_100g and df.carbon$carbon_footprint_100g
+t = 7.5915, df = 154, p-value = 2.833e-12
+alternative hypothesis: true correlation is not equal to 0
+95 percent confidence interval:
+ 0.3972795 0.6275243
+sample estimates:
+      cor
+0.5218422
+</pre>
+<p>Looks like we have a positive correlation between carbon footprint and protein! But what about the other nutrients and variables in our data? There are almost 90 numeric variables in this dataset, and investigating the output of <tt>cor.test</tt> for each of these 90 variables is a bit of a chore. Is there a way that we can quickly assess the correlations and statistical significance of all 90 variables?</p>
+<p>Enter the volcano plot. Volcano plots are a type of scatter plot that are common in the life sciences and especially bioinformatics (such as genomics and metabolomics). But really they could be used anywhere in a high dimensional setting. The gist of this type of plot is to place on the horizontal axis the &#8220;relationship&#8221; between two variables and on the vertical axis the statistical significance (e.g., p-value) of that relationship. In the life sciences the &#8220;relationship&#8221; is typically the log of the fold change between two conditions (say, healthy vs sick), but of course, these rules are not set in stone. For us, the relationship we are measuring is the Pearson correlation between two variables.</p>
+<p>So we systematically compute the Pearson correlation between every numeric field in the dataset against carbon footprint. Here is a code snippet (although one can certainly using a better workflow by combination of &#8220;<a href="http://vita.had.co.nz/papers/tidy-data.pdf">tidying</a>&#8221; the data and using the excellent <a href="https://cran.rstudio.com/web/packages/dplyr/vignettes/introduction.html">dplyr</a> and <a href="https://cran.r-project.org/web/packages/broom/vignettes/broom.html">broom</a> packages):</p>
+<pre>df = read.csv("./data/world-food-facts/FoodFacts.csv", header = TRUE, stringsAsFactors = FALSE)
+df.carbon = subset(df, carbon_footprint_100g != "NA")
+numeric.cols = which(sapply(df.carbon, class) == "numeric")
+
+get.cor.stats = function(var1, var2){
+  num.samples = 175
+  if (length(which(is.na(var1))) &gt; num.samples){
+    return(data.frame(res.estimate = NA, res.p.value = NA))
+  }
+  res = cor.test(var1, var2)
+
+  return(data.frame(res$estimate, res$p.value))
+}
+
+carbon.footprint = lapply(df.carbon[,numeric.cols], FUN = function(x) get.cor.stats(x, df.carbon$carbon_footprint_100g))
+df &lt;- do.call("rbind", carbon.footprint)
+</pre>
+<p>Having computed the correlation between carbon footprint and every numeric field, we can now visualize these correlations and statistical significance with the following volcano plot using the excelling <a href="http://ggplot2.org">ggplot2</a> and <a href="https://plot.ly">plotly</a> packages:</p>
+<pre>library(ggplot2)
+library(plotly)
+ggplot(df, aes(x = res.estimate, y = -log10(res.p.value), label = row.names(df))) + geom_text(size = 12) -&gt; p
+plotly_POST(p, filename = "OpenFoodFacts/Carbon-footprint-volcano", fileopt = "overwrite")
+</pre>
+<p>After some tweaking, we have the following plot:</p>
+<div><a style="display:block;text-align:center;" title="Pearson correlations between food carbon footprint and numeric fields from Open Food Facts" href="https://plot.ly/~crude2refined/1887/" target="_blank"><img style="max-width:100%;width:1184px;" src="https://plot.ly/~crude2refined/1887.png" alt="Pearson correlations between food carbon footprint and numeric fields from Open Food Facts" width="1184" /></a></div>
+<div>Anything that is above 2 on the vertical axis indicates that the Pearson correlation is &#8220;significant&#8221; with p &lt; 0.05. Anything that is far in the upper-right or upper-left (say above 2 on the vertical axis and to the right of 0.5 and to the left -0.5 on the horizontal axis) shows a potentially interesting relationship. Instead of having to individually inspect each correlation, this plot gives us a quick summary to notify us what to investigate next.</div>
+<div></div>
+<div>We notice, for example, that foods high in protein are in the upper-right of the figure as we expect from our earlier analysis: that is, we see a high correlation with a small p-value. Similarly, we see that salty foods are also in the upper-right (in fact, sodium and salt variables are right on top of each other, which again makes sense since they are probably highly correlated between each other). It&#8217;s also interesting to note variables that are <em>not</em> correlated in a meaningful way with carbon footprint. For example, carbohydrates, though relate to how much energy they give our bodies, do not seem to relate strongly with carbon footprint (amount of energy and effort we use to create food).</div>
+<h3>The relationship between protein and carbon footprint</h3>
+<p>In our data here is the relationship between carbon footprint and protein:</p>
+<div><a style="display:block;text-align:center;" title="Proteins vs carbon footprint from Open Food Facts" href="https://plot.ly/~crude2refined/1889/" target="_blank"><img style="max-width:100%;width:1184px;" src="https://plot.ly/~crude2refined/1889.png" alt="Proteins vs carbon footprint from Open Food Facts" width="1184" /></a></div>
+<p>As we expect, we see a positive correlation between protein and carbon footprint. What is surprising and interesting are the outliers. Most notably, there are two food items, <em>Supreme Noir Authentique</em> and <em>Noir Special 72% Frey</em>, that are both dark chocolates and manufactured by the same company (<a href="http://www.chocolatfrey.com">Chocolat Frey</a>). It&#8217;s not surprising that dark chocolate is not a significant source of protein, but these two particular brands of dark chocolate have unusually high carbon footprints.</p>
+<p>Such high carbon footprints could be attributed to several reasons. On one hand, this could be an indication that this particular brand of dark chocolate involves a particularly costly and complex manufacturing endeavor that results in high carbon footprints. Perhaps there is an inefficiency here that the manufacturer can investigate to reduce the costs and carbon footprint of these processes. On the other hand, and perhaps less interestingly, we have to remember that this dataset was prepared by volunteer contributors to OpenFoodFacts.org and it may certainly be the case that what we are observing here is a result of human error on the part of volunteers. Either way, these outliers at the very least should bring us to investigating what is happening with these food items.</p>
+<p>Lastly, we suggested from the volcano plot above that there is little relationship between carbohydrates and carbon footprint. Taking a look at the scatter plot of these two variables, we see the following:</p>
+<div><a style="display:block;text-align:center;" title="Carbohydrates vs carbon footprint from Open Food Facts" href="https://plot.ly/~crude2refined/1891/" target="_blank"><img style="max-width:100%;width:1184px;" src="https://plot.ly/~crude2refined/1891.png" alt="Carbohydrates vs carbon footprint from Open Food Facts" width="1184" /></a></div>
+<div>Indeed, there does not appear to be much of a relationship. Interestingly, however, the two brands of dark chocolate that we highlighted come out looking again like outliers, but in addition we see two meat items, <em>Saucisson sec</em> and <em>Viande des grisons</em>, that are outliers.</div>
+<div></div>
+<div>The Open Food Facts initiative is a noble and highly useful project for answering numerous food related questions. Here we only highlighted carbon footprint, but we clearly need a lot more data for the vast quantities of food items to understand better how much carbon footprint our diets are producing.</div>
+<p class="source-note">Originally published on <a href="https://crude2refined.wordpress.com/2016/02/12/finding-correlations-between-food-carbon-footprint-and-nutrients/">Refined Computing</a>.</p><div class="article-end"><a href="/">← Back to all notes</a><button class="copy-link" type="button" data-copy-link>Copy link</button></div><span class="copy-status" role="status" aria-live="polite"></span></div></article></main>
+  <footer class="site-footer wrap">
+    <span>© 2026 Mehrdad Yazdani</span>
+    <span><a href="/feed.xml">RSS feed <span aria-hidden="true">↗</span></a><span class="footer-dot" aria-hidden="true">·</span><a href="https://github.com/myazdani/myazdani.github.io">Source <span aria-hidden="true">↗</span></a></span>
+  </footer>
+</body>
+</html>

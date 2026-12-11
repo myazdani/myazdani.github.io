@@ -71,22 +71,41 @@
     const viewer = document.querySelector("#viewer");
     const fmt = new Intl.DateTimeFormat(undefined,{year:"numeric",month:"short",day:"numeric",timeZone:"America/Los_Angeles"});
     const safe = value => String(value).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;");
-    fetch("./gallery.json").then(r=>r.json()).then(items=>{
-      for(const item of items){
+    let items = [];
+    let activeIndex = -1;
+    const showItem = index => {
+      activeIndex = (index + items.length) % items.length;
+      const item = items[activeIndex];
+      const date = new Date(item.created_at);
+      document.querySelector("#large-image").src = item.src;
+      document.querySelector("#large-image").alt = item.title;
+      document.querySelector("#large-title").textContent = item.title;
+      document.querySelector("#large-description").textContent = item.description;
+      document.querySelector("#large-date").textContent = fmt.format(date);
+    };
+    document.addEventListener("keydown", event => {
+      if (!viewer.open || !items.length) return;
+      if (event.key === "ArrowLeft") {
+        event.preventDefault();
+        showItem(activeIndex - 1);
+      } else if (event.key === "ArrowRight") {
+        event.preventDefault();
+        showItem(activeIndex + 1);
+      }
+    });
+    fetch("./gallery.json").then(r=>r.json()).then(loadedItems=>{
+      items = loadedItems;
+      items.forEach((item,index)=>{
         const date = new Date(item.created_at);
         const card = document.createElement("article");
         card.className="post";
         card.innerHTML = '<button class="image-button" aria-label="Open '+safe(item.title)+'"><img loading="lazy" src="'+safe(item.src)+'" alt="'+safe(item.title)+': '+safe(item.description)+'"></button><div class="meta"><div class="eyebrow"><span>Study</span><time datetime="'+safe(item.created_at)+'">'+fmt.format(date)+'</time></div><h2>'+safe(item.title)+'</h2><p>'+safe(item.description)+'</p></div>';
         card.querySelector("button").addEventListener("click",()=>{
-          document.querySelector("#large-image").src=item.src;
-          document.querySelector("#large-image").alt=item.title;
-          document.querySelector("#large-title").textContent=item.title;
-          document.querySelector("#large-description").textContent=item.description;
-          document.querySelector("#large-date").textContent=fmt.format(date);
+          showItem(index);
           if(typeof viewer.showModal==="function") viewer.showModal();
         });
         gallery.append(card);
-      }
+      });
     }).catch(()=>{ gallery.innerHTML='<p>Gallery is unavailable.</p>'; });
   </script>
 </body>

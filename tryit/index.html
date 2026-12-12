@@ -25,7 +25,7 @@
     footer { border-top:1px solid var(--line); padding:18px 0 28px; color:#96938d; font-size:10px; letter-spacing:.1em; text-transform:uppercase; }
     dialog { padding:0; border:0; background:#111; color:#f3f2ed; width:min(94vw,980px); max-width:none; max-height:94vh; box-shadow:0 20px 80px #0008; }
     dialog::backdrop { background:#161613dd; backdrop-filter:blur(7px); }
-    .lightbox { display:grid; grid-template-columns:minmax(0,1.5fr) minmax(220px,.7fr); min-height:300px; }
+    .lightbox { display:grid; grid-template-columns:minmax(0,1.5fr) minmax(220px,.7fr); min-height:300px; touch-action:pan-y; }
     .lightbox img { width:100%; height:100%; max-height:86vh; object-fit:contain; background:#090909; }
     .detail { padding:26px; display:flex; flex-direction:column; align-items:flex-start; }
     .close { align-self:flex-end; border:1px solid #ffffff55; color:#fff; background:none; border-radius:50%; width:34px; height:34px; font-size:20px; cursor:pointer; }
@@ -95,6 +95,25 @@
         showItem(activeIndex + 1);
       }
     });
+    let touchStart = null;
+    viewer.addEventListener("touchstart", event => {
+      if (!viewer.open || event.touches.length !== 1 || event.target.closest("button")) {
+        touchStart = null;
+        return;
+      }
+      const touch = event.touches[0];
+      touchStart = {x:touch.clientX,y:touch.clientY};
+    }, {passive:true});
+    viewer.addEventListener("touchend", event => {
+      if (!touchStart || !viewer.open || event.changedTouches.length !== 1) return;
+      const touch = event.changedTouches[0];
+      const dx = touch.clientX - touchStart.x;
+      const dy = touch.clientY - touchStart.y;
+      touchStart = null;
+      if (Math.abs(dx) < 50 || Math.abs(dx) < Math.abs(dy) * 1.2) return;
+      showItem(activeIndex + (dx < 0 ? 1 : -1));
+    }, {passive:true});
+    viewer.addEventListener("touchcancel", () => { touchStart = null; }, {passive:true});
     fetch("./gallery.json").then(r=>r.json()).then(loadedItems=>{
       items = loadedItems;
       items.forEach((item,index)=>{

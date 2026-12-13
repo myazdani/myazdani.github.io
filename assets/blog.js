@@ -11,7 +11,7 @@ for (const frame of document.querySelectorAll('.interactive-frame')) {
         style.id = 'blog-embed-style';
         style.textContent = frame.dataset.project === 'stock-returns'
           ? 'html,body{min-height:0!important}main{padding:22px 24px 30px!important;max-width:none!important}main>.topbar,main>header{display:none!important}@media(max-width:700px){main{padding:18px 12px 24px!important}}'
-          : 'html,body{min-height:0!important}.masthead,.intro{display:none!important}.page{padding:20px 24px!important}@media(max-width:700px){.page{padding:16px 12px!important}}';
+          : ':root{--paper:#f8f7f4;--ink:#242321;--muted:#67645e;--line:#e7e5df;--sans:Inter,ui-sans-serif,system-ui,sans-serif}html,body{min-height:0!important}.masthead,.intro{display:none!important}.page{padding:20px 24px!important}@media(max-width:700px){.page{padding:16px 12px!important}}';
         doc.head.append(style);
       }
       const height = Math.ceil(doc.body.getBoundingClientRect().height) + 2;

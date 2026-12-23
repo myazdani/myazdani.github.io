@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import { readFile, writeFile, mkdir, readdir, cp } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -9,6 +10,7 @@ const name = 'Mehrdad Yazdani';
 const description = 'Interactive notes on markets, machine learning, and data.';
 const escape = value => String(value).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;').replaceAll("'", '&#39;');
 const template = await readFile(resolve(root, '_templates/base.html'), 'utf8');
+const scriptVersion = createHash('sha256').update(await readFile(resolve(root, 'assets/blog.js'))).digest('hex').slice(0, 12);
 const formatDate = date => new Intl.DateTimeFormat('en-US', { month:'long', day:'numeric', year:'numeric', timeZone:'UTC' }).format(new Date(date + 'T12:00:00Z'));
 const posts = [];
 for (const file of (await readdir(resolve(root, '_posts'))).sort()) {
@@ -26,8 +28,8 @@ for (const file of (await readdir(resolve(root, '_posts'))).sort()) {
   posts.push(post);
 }
 posts.sort((a, b) => b.date.localeCompare(a.date) || a.slug.localeCompare(b.slug));
-const render = (body, { title='Notes & explorations — Mehrdad Yazdani', desc=description, path='/', type='website', extra='', active='notes' }={}) => {
-  const values = { page_title:escape(title), description:escape(desc), canonical:escape(base + path), og_type:type, extra_head:extra, body, active_notes:active==='notes'?'aria-current="page"':'', active_about:active==='about'?'aria-current="page"':'' };
+const render = (body, { title='Notes & explorations — Mehrdad Yazdani', desc=description, path='/', type='website', extra='', active='notes', versionScript=false }={}) => {
+  const values = { page_title:escape(title), description:escape(desc), canonical:escape(base + path), og_type:type, extra_head:extra, script_version:versionScript?'?v='+scriptVersion:'', body, active_notes:active==='notes'?'aria-current="page"':'', active_about:active==='about'?'aria-current="page"':'' };
   return template.replace(/\{\{(\w+)\}\}/g, (_, key) => { if (!(key in values)) throw new Error(`Unknown template key: ${key}`); return values[key]; }).replace(/[ \t]+$/gm, '');
 };
 const outputs = new Map();
@@ -56,7 +58,7 @@ for (const post of posts) {
   const extra = `${sharePreview}<meta property="article:published_time" content="${post.publishedAt || `${post.date}T12:00:00-08:00`}"><script type="application/ld+json">${JSON.stringify(schema).replaceAll('<','\\u003c')}</script>`;
   output(`posts/${post.slug}/index.html`, render(`<a class="back-link" href="/"><span aria-hidden="true">←</span> All notes</a>
 <article><header class="article-header"><div class="eyebrow">${escape(post.tags.filter(t=>t!=='Interactive').join(' / '))}${post.tags.includes('Interactive')?' · An interactive essay':''}</div><h1>${escape(post.title)}</h1>${post.subtitle?`<p class="article-subtitle">${escape(post.subtitle)}</p>`:''}<div class="article-meta"><span>By ${name}</span><span class="meta-divider" aria-hidden="true"></span><time datetime="${post.publishedAt || post.date}">${formatDate(post.date)}</time><span class="meta-divider" aria-hidden="true"></span><span>${post.minutes} min read${post.project?' + interactive':''}</span></div><div class="post-meta">${post.legacy?'':tags(post)}</div></header>
-<div class="article-body">${post.html}${post.sourceURL?`<p class="source-note">Originally published on <a href="${escape(post.sourceURL)}">Refined Computing</a>.</p>`:''}<div class="article-end"><a href="/">← Back to all notes</a><button class="copy-link" type="button" data-copy-link>Copy link</button></div><span class="copy-status" role="status" aria-live="polite"></span></div></article>`, { title:`${post.title} — ${name}`, desc:post.description, path:post.url, type:'article', extra }));
+<div class="article-body">${post.html}${post.sourceURL?`<p class="source-note">Originally published on <a href="${escape(post.sourceURL)}">Refined Computing</a>.</p>`:''}<div class="article-end"><a href="/">← Back to all notes</a><button class="copy-link" type="button" data-copy-link>Copy link</button></div><span class="copy-status" role="status" aria-live="polite"></span></div></article>`, { title:`${post.title} — ${name}`, desc:post.description, path:post.url, type:'article', extra, versionScript:post.project==='/eci/' }));
 }
 
 output('about/index.html', render(`<article class="about"><h1>About</h1><p>I’m Mehrdad Yazdani. I work on machine learning and related areas.</p><h2>Links</h2><ul><li><a href="https://www.linkedin.com/in/yazdani">linkedin.com/in/yazdani</a></li><li><a href="https://github.com/myazdani">github.com/myazdani</a></li><li><a href="https://myazdani.github.io/tryit/">myazdani.github.io/tryit/</a></li></ul></article>`, { title:`About — ${name}`, path:'/about/', active:'about' }));

@@ -12,15 +12,15 @@
 <meta property="og:url" content="https://myazdani.github.io/eci/">
 <meta property="og:title" content="Compare AI labs on the Epoch Capabilities Index">
 <meta property="og:description" content="Compare AI labs on the Epoch Capabilities Index and explore whether Meta’s rate of improvement changed after Llama 4.">
-<meta property="og:image" content="https://myazdani.github.io/eci/preview.png?v=frontier">
+<meta property="og:image" content="https://myazdani.github.io/eci/preview.png?v=trend-frontier">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Llama and Muse record scores compared with the global frontier and the range of synthetic controls.">
+<meta property="og:image:alt" content="Llama and Muse record scores compared with the Llama trend, the global frontier and the range of synthetic controls.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Compare AI labs on the Epoch Capabilities Index">
 <meta name="twitter:description" content="Compare AI labs on the Epoch Capabilities Index and explore whether Meta’s rate of improvement changed after Llama 4.">
-<meta name="twitter:image" content="https://myazdani.github.io/eci/preview.png?v=frontier">
+<meta name="twitter:image" content="https://myazdani.github.io/eci/preview.png?v=trend-frontier">
 <style>
 *{box-sizing:border-box}body{margin:0;color:#14293b;background:#fff;font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}main{max-width:1480px;margin:auto;padding:32px clamp(16px,3.2vw,52px)}header,.bar,.toolbar,.options{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px 16px}h1{font-size:clamp(25px,3vw,37px);line-height:1.16;letter-spacing:-1.1px;margin:0}h2{font-size:17px;margin:0 0 9px}p{color:#506579;margin:8px 0 15px}a{color:#1759a7}button,select{background:white;color:inherit;font:inherit;cursor:pointer;border:1px solid #bdccd8;border-radius:6px;padding:6px 11px}button:hover,select:hover,button:focus-visible{background:#edf5fd;color:#165aa3}.toolbar,.options{font-size:14px;justify-content:flex-start}.toolbar{gap:7px}.options{margin:6px 0 5px;gap:8px 18px}label{cursor:pointer;display:flex;align-items:center;gap:6px}input{width:16px;height:16px;margin:0;accent-color:#246eda;cursor:pointer}section{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:30px;align-items:start;margin-top:19px;padding-top:16px;border-top:1px solid #cbd8e1}.plot{position:sticky;top:4px;min-width:0;background:white;z-index:1}#host{position:relative;min-width:0}#plot{display:block;width:100%;touch-action:pan-y}#tip{position:absolute;max-width:min(275px,97%);font-size:13px;pointer-events:none;background:#fff;color:#162c3c;box-shadow:0 3px 15px #213b5425;border:1px solid #d5dfe6;border-radius:7px;padding:10px 13px;z-index:2;overflow-wrap:anywhere}#tip b{font-size:14px}#tip span{display:block;color:#506579;margin-top:2px}small,.explain,.head{color:#536a7e;font-size:13px}.explain{margin-top:6px}.row,.head{display:grid;grid-template-columns:minmax(0,1fr) 46px 52px;align-items:center;gap:6px;padding:6px 0;border-bottom:1px solid #e2e9ed}.head{padding-top:3px;font-weight:bold}.row label{gap:9px}.row input{flex-shrink:0}.row button{padding:3px 0;border:0;font-size:13px;color:#1a5996}.row b,.head span:nth-child(2){text-align:right}.row b{font-size:14px}.row span{font-weight:600;font-size:14px}.row small{font-size:12px;font-weight:400;display:block;line-height:1.2}.row.off span,.row.off b{color:#6c7f8d}.row.active{background:#f2f7fb}.row.active label{font-weight:bold}details{margin-top:14px}summary{cursor:pointer;font-weight:600;font-size:14px;min-height:22px}footer{border-top:1px solid #cbd8e1;padding-top:14px;margin-top:24px;font-size:13px;color:#506579}footer p{max-width:1070px;margin:5px 0}#date{color:#506579;font-weight:600;font-size:14px}#hint{min-height:21px;color:#235177;font-size:13px;font-weight:600;margin:0}#csv{color:#19579f}#guide{margin:5px 0 0;font-size:13px;color:#405a6d}.badge{display:inline-block;width:24px;border-top:2px dashed #778591;vertical-align:middle;margin:0 5px 0 0}.legend{display:flex;gap:6px 14px;align-items:center;flex-wrap:wrap}#key{display:none;font-size:13px;margin:6px 0}#key button{font-size:13px;display:flex;align-items:center;gap:5px;padding:2px 0;border:0}#key i{border-radius:50%;width:9px;height:9px}.data{overflow:auto;max-height:385px;margin:10px 0}table{border-collapse:collapse;width:100%;font-size:13px;white-space:nowrap}td,th{text-align:left;padding:8px 12px 8px 0;border-bottom:1px solid #dbe6ec}th{position:sticky;top:0;background:#fff}
 @media(max-width:940px){main{padding-top:22px}section{grid-template-columns:minmax(0,1fr);gap:14px}.plot{position:static}#key{display:flex}.row{min-height:48px}.row label,.row button{min-height:38px}.options{margin-bottom:10px}#date{font-size:13px}.toolbar button{min-height:36px}.toolbar{font-size:13px}.row input{width:19px;height:19px}}
@@ -204,9 +204,9 @@
 #recordsStudy .ev-top{display:grid;grid-template-columns:minmax(0,1fr) 342px;gap:30px;align-items:start}
 #recordsStudy .ev-side{border-left:1px solid #d8e2ea;padding:0 0 0 21px}
 #recordsStudy .ev-side h3{font-size:17px}
-#recordsStudy .ev-legend{display:flex;align-items:center;flex-wrap:wrap;font-size:13px;color:#30485d;gap:6px 15px;margin-bottom:8px}
+#recordsStudy .ev-legend{display:flex;align-items:center;flex-wrap:wrap;font-size:12.5px;color:#30485d;gap:7px 10px;margin-bottom:8px}
 #recordsStudy .ev-legend span{display:inline-flex;align-items:center;gap:6px}
-#recordsStudy .ev-legend i{display:inline-block;width:23px;border-top:3px solid var(--c)}
+#recordsStudy .ev-legend i{display:inline-block;width:18px;border-top:3px solid var(--c)}
 #recordsStudy .ev-legend i.ev-dash{border-top-style:dashed}
 #evFrame{position:relative}
 #evSvg{display:block;width:100%;touch-action:pan-y;cursor:crosshair}
@@ -612,9 +612,9 @@
 <div><button type="button" id="evPNG">Save chart</button><button type="button" id="evCSV">Export records CSV</button></div></div>
 <div class="ev-top">
 <div>
-<div class="ev-legend"><span><i style="--c:#246eda"></i>Llama</span><span><i style="--c:#d66821"></i>Muse</span><span><i class="ev-dash" style="--c:#a6a6a6"></i>Global frontier</span><span><i style="--c:#08766d"></i>Synthetic Meta</span><label for="evShade"><input type="checkbox" id="evShade" checked><i class="ev-fill" aria-hidden="true"></i>All feasible controls</label><span><i class="ev-dash" style="--c:#ce3730"></i>Cutoff</span></div>
-<div id="evFrame"><svg id="evSvg" aria-label="Record-setting Meta releases, global ECI frontier, selected control and feasible synthetic score range" role="img" xmlns="http://www.w3.org/2000/svg"></svg><div id="evTip" role="tooltip" hidden></div></div>
-<p class="ev-note"><strong>The shaded band covers every feasible synthetic ECI score at each date.</strong> The grey steps show the highest ECI reached by any lab to date. The green line follows the selected mix from Llama 4’s 132.27. The band uses all six eligible peers even when you omit a lab from the line. The dotted orange extension shows Meta’s standing record after Muse Wonder. Hover or tap for bounds. <a href="#evBounds">Compare annual effects ↓</a></p>
+<div class="ev-legend"><span><i style="--c:#246eda"></i>Llama</span><span><i style="--c:#d66821"></i>Muse</span><span><i class="ev-dash" style="--c:#7496c7"></i>Llama trend</span><span><i class="ev-dash" style="--c:#a6a6a6"></i>Global frontier</span><span><i style="--c:#08766d"></i>Synthetic Meta</span><label for="evShade"><input type="checkbox" id="evShade" checked><i class="ev-fill" aria-hidden="true"></i>All feasible controls</label><span><i class="ev-dash" style="--c:#ce3730"></i>Cutoff</span></div>
+<div id="evFrame"><svg id="evSvg" aria-label="Record-setting Meta releases, Llama trend, global ECI frontier, selected control and feasible synthetic score range" role="img" xmlns="http://www.w3.org/2000/svg"></svg><div id="evTip" role="tooltip" hidden></div></div>
+<p class="ev-note"><strong>The shaded band covers every feasible synthetic ECI score at each date.</strong> The dashed blue line projects the Llama trend of 16.48 ECI per year. Grey steps show the best score to date across all labs. The green line tracks the selected mix from Llama 4’s 132.27. The band always uses all six peers. Orange dots extend Meta’s record after Muse Wonder. Hover or tap for bounds. <a href="#evBounds">Compare annual effects ↓</a></p>
 </div>
 <div class="ev-side">
 <h3>Growth on each lab’s record dates</h3>
@@ -1543,7 +1543,7 @@ function refreshEvents(){
  E('Timing').innerHTML='The gap was <strong>'+sg(f.gap(wonder))+' ECI</strong> on Muse Wonder’s release date and <strong>'+sg(f.gap(tEnd))+' ECI</strong> by December 21. Meta’s record stayed at 161.66 as other labs released stronger models.';
  draw();
 }
-const inkEv='#14293b',grayEv='#506579',frontGray='#a6a6a6';
+const inkEv='#14293b',grayEv='#506579',sky='#7496c7',frontGray='#a6a6a6';
 // Use the full global record history, independent of donor eligibility and weights.
 const frontier=frontierRows.map(r=>({...r,t:day(r.d)})).filter(r=>r.t<=last);
 const frontierAt=t=>frontier.findLast(r=>r.t<=t);
@@ -1564,7 +1564,7 @@ function draw(){
  scene={x,y,W,H,L,R,B,T,zoom,left,right,ts:[...events.filter(t=>t>=left),cut].sort((a,b)=>a-b)};
  svg.replaceChildren();tip.hidden=true;svg.setAttribute('height',H);svg.setAttribute('viewBox','0 0 '+W+' '+H);
  add('title',{},'Meta releases, global frontier and synthetic controls');
- add('desc',{},'Grey dashed steps show the highest ECI across all labs, ending at '+num(frontier.at(-1).y)+'. Muse Wonder reached 161.66 while the synthetic control was at '+num(f.level(wonder))+'. '+(E('Shade').checked?'Feasible scores at Muse Wonder range from '+span(bands.get(wonder).lo,bands.get(wonder).hi)+' ECI.':''));
+ add('desc',{},'The dashed blue Llama trend rises by '+num(target)+' ECI per year. Grey dashed steps show the highest ECI across all labs, ending at '+num(frontier.at(-1).y)+'. Muse Wonder reached 161.66 while the synthetic control was at '+num(f.level(wonder))+'. '+(E('Shade').checked?'Feasible scores at Muse Wonder range from '+span(bands.get(wonder).lo,bands.get(wonder).hi)+' ECI.':''));
  label(1,17,'ECI','start',13,inkEv,true);
  for(let i=min;i<=max;i+=zoom?5:10){
   line('M'+L+' '+y(i)+'H'+R,'#dce5eb',1);label(L-7,y(i)+4,i,'end',small?11:12);
@@ -1595,6 +1595,8 @@ function draw(){
   const end=bands.get(tEnd);
   line('M'+x(last)+' '+y(end.lo)+'V'+y(end.hi),'#5aa99e',1.2);
  }
+ const trendStart=Math.max(left,firstRecord);
+ line('M'+x(trendStart)+' '+y(fitL.line(trendStart))+'L'+x(tEnd)+' '+y(fitL.line(tEnd)),sky,2.1,'6 5').id='evLlamaTrend';
  line('M'+x(cut)+' '+(T-5)+'V'+B,red,1.9,'7 5');
  label(zoom?x(cut)+3:x(cut),T-14,'May 1, 2025',zoom?'start':'middle',small?11:12,red,true);
  // Carry the standing record into the zoomed window before drawing subsequent steps.
@@ -1615,8 +1617,8 @@ function draw(){
  const mark=(r,name,dx,dy,an,c)=>label(x(r.t)+dx,y(r.y)+dy,name,an,small?11:12,c,true,true);
  if(!zoom){
   mark(llama[0],small?'LLaMA':'LLaMA-65B',1,small?24:22,'start','#1956a2');
-  if(!small)mark(llama[2],'Llama 3-70B',4,W>=980?36:29,'middle','#1956a2');
-  mark(llama[4],small?'Llama 4':'Llama 4 Maverick',-4,small?27:W>=980?31:26,'end','#1956a2');
+  if(!small)mark(llama[2],'Llama 3-70B',4,W>=980?40:33,'middle','#1956a2');
+  mark(llama[4],small?'Llama 4':'Llama 4 Maverick',-4,small?36:W>=980?47:39,'end','#1956a2');
  }else if(!small)mark(llama[4],'Llama 4',x(cut)-x(llama[4].t)+9,-26,'start','#1956a2');
  // Place labels above the frontier so even short steps stay visible.
  for(const r of [muse[0],muse[4]]){
@@ -1647,7 +1649,7 @@ function hover(e){
  E('Point').setAttribute('fill',onFront?frontGray:isMeta(t)?t<cut?blue:orange:sea);
  E('Point').setAttribute('cy',y(onFront?front.y:isMeta(t)?m.y:f.level(t)));
  const field=(s,v)=>'<div>'+s+'<strong>'+v+'</strong></div>';
- tip.innerHTML='<b>'+str(t)+'</b><small>'+esc(d)+'</small>'+field('Meta record',num(m.y))+field('Global frontier',num(front.y))+(t<cut?field('Meta − frontier',sg(m.y-front.y)):field('Synthetic Meta',num(f.level(t)))+field('Meta − synthetic',sg(f.gap(t)))+(E('Shade').checked?'<div class="ev-range-field">All controls <strong>'+span(b.lo,b.hi)+'</strong></div><div class="ev-range-field">All gaps <strong>'+span(b.lower,b.upper,sg)+'</strong></div>':''));
+ tip.innerHTML='<b>'+str(t)+'</b><small>'+esc(d)+'</small>'+field('Meta record',num(m.y))+field('Llama trend',num(fitL.line(t)))+field('Global frontier',num(front.y))+(t<cut?field('Meta − frontier',sg(m.y-front.y)):field('Synthetic Meta',num(f.level(t)))+field('Meta − synthetic',sg(f.gap(t)))+(E('Shade').checked?'<div class="ev-range-field">All controls <strong>'+span(b.lo,b.hi)+'</strong></div><div class="ev-range-field">All gaps <strong>'+span(b.lower,b.upper,sg)+'</strong></div>':''));
  tip.hidden=false;tip.style.left=Math.max(0,Math.min(W-tip.offsetWidth,px+tip.offsetWidth+15<W?px+12:px-tip.offsetWidth-12))+'px';
  tip.style.top=Math.max(0,Math.min(H-tip.offsetHeight, W<540?(py<H/2?H-tip.offsetHeight:0):py-tip.offsetHeight/2))+'px';
 }
@@ -1670,11 +1672,11 @@ E('PNG').onclick=()=>{
  copy.querySelector('#evMarker')?.remove();copy.setAttribute('width',w);
  const u=URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(copy)],{type:'image/svg+xml'})),img=new Image();
  img.onload=()=>{
-  const canvas=document.createElement('canvas'),W=Math.max(780,w+56),H=h+219;
+  const canvas=document.createElement('canvas'),W=Math.max(880,w+56),H=h+219;
   canvas.width=W*2;canvas.height=H*2;const a=canvas.getContext('2d');a.scale(2,2);a.fillStyle='white';a.fillRect(0,0,W,H);
   a.fillStyle=inkEv;a.font='bold 22px Arial';a.fillText('Meta after Llama 4 · record-setting releases',26,32);
   a.fillStyle=grayEv;a.font='14px Arial';a.fillText(f.label+'    ·    Pre-cutoff slope for both    '+num(target)+' ECI/year',26,56);
-  let off=26;for(const [title,c,d] of [['Llama',blue],['Muse',orange],['Global frontier',frontGray,true],['Synthetic Meta',sea],['Cutoff',red,true]]){
+  let off=26;for(const [title,c,d] of [['Llama',blue],['Muse',orange],['Llama trend',sky,true],['Global frontier',frontGray,true],['Synthetic Meta',sea],['Cutoff',red,true]]){
    a.lineWidth=2.6;a.strokeStyle=c;a.setLineDash(d?[6,4]:[]);a.beginPath();a.moveTo(off,81);a.lineTo(off+23,81);a.stroke();a.fillText(title,off+29,86);off+=a.measureText(title).width+51;
   }
   if(shaded){

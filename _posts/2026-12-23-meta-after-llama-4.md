@@ -8,8 +8,8 @@
   "slug": "meta-after-llama-4",
   "tags": ["Machine learning", "Causal inference", "Interactive"],
   "project": "/eci/",
-  "preview": "/eci/preview.png?v=frontier",
-  "preview_alt": "Llama and Muse record scores plotted against the global frontier and the range of synthetic controls that match Meta’s earlier rate of improvement.",
+  "preview": "/eci/preview.png?v=trend-frontier",
+  "preview_alt": "Llama and Muse record scores plotted against the Llama trend, the global frontier and the range of synthetic controls that match Meta’s earlier rate of improvement.",
   "sharePreview": true
 }
 ---
@@ -32,8 +32,8 @@ The green line starts at Llama 4’s score and adds the gains of the selected mi
 
 <div class="interactive-embed" id="release-chart">
   <div class="embed-toolbar"><span>Meta and its synthetic controls</span><a href="/eci/#recordsStudy" target="_blank" rel="noopener">Open full screen <span aria-hidden="true">↗</span></a></div>
-  <iframe class="interactive-frame" src="/eci/?v=frontier" title="Llama and Muse releases with the global frontier, selectable peer weights and the full range of synthetic controls" data-project="eci" data-view="records" height="650" loading="lazy"></iframe>
-  <noscript><p class="embed-fallback">The interactive controls require JavaScript. <a href="/eci/preview.png?v=frontier">View the release chart</a>.</p></noscript>
+  <iframe class="interactive-frame" src="/eci/?v=trend-frontier" title="Llama and Muse releases with the Llama trend, global frontier, selectable peer weights and the full range of synthetic controls" data-project="eci" data-view="records" height="650" loading="lazy"></iframe>
+  <noscript><p class="embed-fallback">The interactive controls require JavaScript. <a href="/eci/preview.png?v=trend-frontier">View the release chart</a>.</p></noscript>
 </div>
 
 ## Whose release dates count?
@@ -57,7 +57,7 @@ Try **Exact** below, then allow a three-point mismatch. That narrows the range o
 
 <div class="interactive-embed" id="score-match">
   <div class="embed-toolbar"><span>Matching slope and score</span><a href="/eci/#jointStudy" target="_blank" rel="noopener">Open full screen <span aria-hidden="true">↗</span></a></div>
-  <iframe class="interactive-frame" src="/eci/?v=frontier" title="How the allowed difference in Llama 4 scores changes the range of estimated effects" data-project="eci" data-view="score" height="540" loading="lazy"></iframe>
+  <iframe class="interactive-frame" src="/eci/?v=trend-frontier" title="How the allowed difference in Llama 4 scores changes the range of estimated effects" data-project="eci" data-view="score" height="540" loading="lazy"></iframe>
   <noscript><p class="embed-fallback"><a href="/eci/#jointStudy">Read the score-matching analysis</a>.</p></noscript>
 </div>
 

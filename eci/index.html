@@ -204,9 +204,9 @@
 #recordsStudy .ev-top{display:grid;grid-template-columns:minmax(0,1fr) 342px;gap:30px;align-items:start}
 #recordsStudy .ev-side{border-left:1px solid #d8e2ea;padding:0 0 0 21px}
 #recordsStudy .ev-side h3{font-size:17px}
-#recordsStudy .ev-legend{display:flex;align-items:center;flex-wrap:wrap;font-size:12.5px;color:#30485d;gap:7px 10px;margin-bottom:8px}
-#recordsStudy .ev-legend span{display:inline-flex;align-items:center;gap:6px}
-#recordsStudy .ev-legend i{display:inline-block;width:18px;border-top:3px solid var(--c)}
+#recordsStudy .ev-legend{display:flex;align-items:center;flex-wrap:wrap;font-size:12.5px;color:#30485d;gap:5px 9px;margin-bottom:8px}
+#recordsStudy .ev-legend span{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+#recordsStudy .ev-legend i{display:inline-block;width:16px;border-top:3px solid var(--c)}
 #recordsStudy .ev-legend i.ev-dash{border-top-style:dashed}
 #evFrame{position:relative}
 #evSvg{display:block;width:100%;touch-action:pan-y;cursor:crosshair}
@@ -238,9 +238,12 @@
 @media(max-width:620px){#recordJump{display:block;margin:6px 0;width:fit-content}#recordsStudy .ev-actions label:first-child{display:grid;grid-template-columns:minmax(0,1fr);width:100%}#recordsStudy select,#recordsStudy button{min-height:38px}#recordsStudy .ev-legend{gap:6px 12px;font-size:12px}#recordsStudy .ev-legend i{width:17px}#recordsStudy th,#recordsStudy td,#recordsStudy .ev-side :is(td,th){font-size:12px;padding:7px 3px}}
 @media(max-width:380px){#recordsStudy th,#recordsStudy td,#recordsStudy .ev-side :is(td,th){font-size:11.5px;padding:6px 2px}#recordsStudy .ev-actions button{font-size:13px;padding:6px 8px}}
 @media print{#recordsStudy{break-before:page}#evTip,#recordJump,#recordsStudy .ev-actions div{display:none!important}#recordsStudy .ev-top{display:block}#evFrame,#recordsStudy .ev-cols{break-inside:avoid}}
-#recordsStudy .ev-legend label{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+#recordsStudy .ev-legend label{display:inline-flex;align-items:center;gap:5px;min-height:26px;white-space:nowrap}
 #recordsStudy .ev-legend i.ev-fill{height:12px;width:21px;border:1px solid #69b5a9;background:#b1e1da;border-radius:1px}
-#evShade{accent-color:#08766d;width:15px;height:15px}
+#recordsStudy .ev-legend input{width:15px;height:15px}
+#evShowFrontier{accent-color:#646464}
+#evShade{accent-color:#08766d}
+#recordsStudy .ev-legend input:not(:checked)+i{opacity:.45}
 #evTip{width:272px}
 #evTip .ev-range-field{color:#075f59;background:#e6f5f2;padding:3px 4px;font-size:12px}
 #evBounds{margin-top:26px;border-top:1px solid #b7c7d4;padding-top:21px;scroll-margin-top:12px}
@@ -612,9 +615,12 @@
 <div><button type="button" id="evPNG">Save chart</button><button type="button" id="evCSV">Export records CSV</button></div></div>
 <div class="ev-top">
 <div>
-<div class="ev-legend"><span><i style="--c:#246eda"></i>Llama</span><span><i style="--c:#d66821"></i>Muse</span><span><i class="ev-dash" style="--c:#7496c7"></i>Llama trend</span><span><i class="ev-dash" style="--c:#a6a6a6"></i>Global frontier</span><span><i style="--c:#08766d"></i>Synthetic Meta</span><label for="evShade"><input type="checkbox" id="evShade" checked><i class="ev-fill" aria-hidden="true"></i>All feasible controls</label><span><i class="ev-dash" style="--c:#ce3730"></i>Cutoff</span></div>
+<div class="ev-legend" role="group" aria-label="Chart legend and visible series"><span><i style="--c:#246eda"></i>Llama</span><span><i style="--c:#d66821"></i>Muse</span>
+<label for="evShowTrend"><input id="evShowTrend" type="checkbox" checked aria-controls="evSvg"><i class="ev-dash" aria-hidden="true" style="--c:#7496c7"></i>Llama trend</label>
+<label for="evShowFrontier"><input id="evShowFrontier" type="checkbox" checked aria-controls="evSvg"><i class="ev-dash" aria-hidden="true" style="--c:#a6a6a6"></i>Global frontier</label>
+<span><i style="--c:#08766d"></i>Synthetic Meta</span><label for="evShade"><input type="checkbox" id="evShade" checked aria-controls="evSvg"><i class="ev-fill" aria-hidden="true"></i>All feasible controls</label><span><i class="ev-dash" style="--c:#ce3730"></i>Cutoff</span></div>
 <div id="evFrame"><svg id="evSvg" aria-label="Record-setting Meta releases, Llama trend, global ECI frontier, selected control and feasible synthetic score range" role="img" xmlns="http://www.w3.org/2000/svg"></svg><div id="evTip" role="tooltip" hidden></div></div>
-<p class="ev-note"><strong>The shaded band covers every feasible synthetic ECI score at each date.</strong> The dashed blue line projects the Llama trend of 16.48 ECI per year. Grey steps show the best score to date across all labs. The green line tracks the selected mix from Llama 4’s 132.27. The band always uses all six peers. Orange dots extend Meta’s record after Muse Wonder. Hover or tap for bounds. <a href="#evBounds">Compare annual effects ↓</a></p>
+<p class="ev-note"><span id="evBandNote"><strong>The shaded band covers all feasible synthetic scores at each date</strong> using all six peers. </span><span id="evTrendNote">The dashed blue line projects the Llama trend of 16.48 ECI per year. </span><span id="evFrontierNote">Grey steps show the best score to date across all labs. </span>The green line tracks the selected mix from Llama 4’s 132.27. Orange dots extend Meta’s record after Muse Wonder. Hover or tap for details. <a href="#evBounds">Compare annual effects ↓</a></p>
 </div>
 <div class="ev-side">
 <h3>Growth on each lab’s record dates</h3>
@@ -1558,13 +1564,24 @@ function label(x,y,s,anchor='start',size=12,color=grayEv,bold=false,halo=false){
 }
 function draw(){
  const W=Math.floor(pane.clientWidth);if(!W)return;
+ const showTrend=E('ShowTrend').checked,showFrontier=E('ShowFrontier').checked,shaded=E('Shade').checked;
+ E('TrendNote').hidden=!showTrend;
+ E('FrontierNote').hidden=!showFrontier;
+ E('BandNote').hidden=!shaded;
  const small=W<585,zoom=E('Zoom').checked,f=active,L=small?33:45,R=W-(small?12:22),T=49,H=Math.round(Math.max(330,Math.min(442,W*.51))),B=H-36;
  const left=day(zoom?'2025-04-01':'2023-01-01'),right=day('2027-01-01');
  const x=t=>L+(R-L)*(t-left)/(right-left),min=zoom?130:90,max=Math.ceil((frontier.at(-1).y+2)/10)*10,y=v=>B-(v-min)*(B-T)/(max-min);
- scene={x,y,W,H,L,R,B,T,zoom,left,right,ts:[...events.filter(t=>t>=left),cut].sort((a,b)=>a-b)};
+ scene={x,y,W,H,L,R,B,T,zoom,left,right,showTrend,showFrontier,shaded,ts:[...events.filter(t=>t>=left),cut].sort((a,b)=>a-b)};
  svg.replaceChildren();tip.hidden=true;svg.setAttribute('height',H);svg.setAttribute('viewBox','0 0 '+W+' '+H);
- add('title',{},'Meta releases, global frontier and synthetic controls');
- add('desc',{},'The dashed blue Llama trend rises by '+num(target)+' ECI per year. Grey dashed steps show the highest ECI across all labs, ending at '+num(frontier.at(-1).y)+'. Muse Wonder reached 161.66 while the synthetic control was at '+num(f.level(wonder))+'. '+(E('Shade').checked?'Feasible scores at Muse Wonder range from '+span(bands.get(wonder).lo,bands.get(wonder).hi)+' ECI.':''));
+ const series=['Record-setting Meta releases',showTrend&&'Llama trend',showFrontier&&'global ECI frontier','selected control',shaded&&'feasible synthetic score range'].filter(Boolean);
+ svg.setAttribute('aria-label',series.join(', '));
+ add('title',{},series.join(', '));
+ add('desc',{},[
+  showTrend&&'The dashed blue Llama trend rises by '+num(target)+' ECI per year.',
+  showFrontier&&'Grey dashed steps show the highest ECI across all labs, ending at '+num(frontier.at(-1).y)+'.',
+  'Muse Wonder reached 161.66 while the synthetic control was at '+num(f.level(wonder))+'.',
+  shaded&&'Feasible scores at Muse Wonder range from '+span(bands.get(wonder).lo,bands.get(wonder).hi)+' ECI.'
+ ].filter(Boolean).join(' '));
  label(1,17,'ECI','start',13,inkEv,true);
  for(let i=min;i<=max;i+=zoom?5:10){
   line('M'+L+' '+y(i)+'H'+R,'#dce5eb',1);label(L-7,y(i)+4,i,'end',small?11:12);
@@ -1574,7 +1591,7 @@ function draw(){
   const a=x(day(d)),tag=zoom?str(day(d)).slice(0,3)+' ’'+d.slice(2,4):d.slice(0,4);
   line('M'+a+' '+B+'v4','#a2b1be',1);label(a,B+21,tag,i===0?'start':i===dates.length-1?'end':'middle',small?11:12);
  });
- if(E('Shade').checked){
+ if(shaded){
   // Double the time coordinate at jumps. Traversing the bottom in reverse
   // closes a step area with exactly the same event timing as the green line.
   function stepEdge(k){
@@ -1595,15 +1612,19 @@ function draw(){
   const end=bands.get(tEnd);
   line('M'+x(last)+' '+y(end.lo)+'V'+y(end.hi),'#5aa99e',1.2);
  }
- const trendStart=Math.max(left,firstRecord);
- line('M'+x(trendStart)+' '+y(fitL.line(trendStart))+'L'+x(tEnd)+' '+y(fitL.line(tEnd)),sky,2.1,'6 5').id='evLlamaTrend';
+ if(showTrend){
+  const trendStart=Math.max(left,firstRecord);
+  line('M'+x(trendStart)+' '+y(fitL.line(trendStart))+'L'+x(tEnd)+' '+y(fitL.line(tEnd)),sky,2.1,'6 5').id='evLlamaTrend';
+ }
  line('M'+x(cut)+' '+(T-5)+'V'+B,red,1.9,'7 5');
  label(zoom?x(cut)+3:x(cut),T-14,'May 1, 2025',zoom?'start':'middle',small?11:12,red,true);
- // Carry the standing record into the zoomed window before drawing subsequent steps.
- const start=frontierAt(left)??frontier[0];
- let world='M'+x(Math.max(start.t,left))+' '+y(start.y);
- for(const r of frontier)if(r.t>start.t)world+='H'+x(r.t)+'V'+y(r.y);
- line(world+'H'+x(last),frontGray,2.1,'6 4').id='evFrontier';
+ if(showFrontier){
+  // Carry the standing record into the zoomed window before drawing subsequent steps.
+  const start=frontierAt(left)??frontier[0];
+  let world='M'+x(Math.max(start.t,left))+' '+y(start.y);
+  for(const r of frontier)if(r.t>start.t)world+='H'+x(r.t)+'V'+y(r.y);
+  line(world+'H'+x(last),frontGray,2.1,'6 4').id='evFrontier';
+ }
  let step='M'+x(cut)+' '+y(base),prev=base;
  for(const t of events.filter(t=>t>=cut)){const v=f.level(t);if(Math.abs(v-prev)>1e-8){step+='H'+x(t)+'V'+y(v);prev=v}}
  line(step+'H'+x(last),sea,2.6);
@@ -1634,29 +1655,39 @@ function draw(){
 function hide(){tip.hidden=true;E('Marker')?.setAttribute('visibility','hidden')}
 function hover(e){
  if(!scene)return;
- const {x,y,W,H,L,R,T,B,ts,left,right}=scene,bb=svg.getBoundingClientRect(),px=(e.clientX-bb.left)*W/bb.width,py=(e.clientY-bb.top)*H/bb.height;
+ const {x,y,W,H,L,R,T,B,ts,left,right,showTrend,showFrontier,shaded}=scene,bb=svg.getBoundingClientRect(),px=(e.clientX-bb.left)*W/bb.width,py=(e.clientY-bb.top)*H/bb.height;
  if(px<L-6||px>R+6||py<T-7||py>B+8){hide();return}
  const f=active,isMeta=t=>record.Meta.some(r=>r.t===t);
  const near=record.Meta.filter(r=>ts.includes(r.t)&&Math.abs(x(r.t)-px)<7&&Math.abs(y(r.y)-py)<12);
  const cursor=Math.min(last,Math.max(left,Math.floor(left+(px-L)*(right-left)/(R-L))));
- const current=frontierAt(cursor);
+ const current=showFrontier&&frontierAt(cursor);
  const onFront=!near.length&&current&&Math.abs(y(current.y)-py)<10;
  const t=onFront?cursor:near.length?near.reduce((a,b)=>Math.abs(x(a.t)-px)<Math.abs(x(b.t)-px)?a:b).t:
   px>=x(cut)-.5?ts.findLast(d=>x(d)<=px+.5):ts.filter(d=>d<cut).reduce((a,b)=>Math.abs(x(a)-px)<Math.abs(x(b)-px)?a:b);
- const front=frontierAt(t),b=bands.get(eventTimes.findLast(dt=>dt<=t));
+ const front=showFrontier&&frontierAt(t),b=bands.get(eventTimes.findLast(dt=>dt<=t));
  const m=at('Meta',t),d=onFront?front.k+' · '+front.name+' · '+str(front.t):t===cut?'Intervention · Llama 4 baseline':all.filter(r=>r.t===t).map(r=>r.k==='Meta'?r.label:r.k+' · '+r.label).join(' / ');
  const g=E('Marker');g.setAttribute('visibility','visible');g.setAttribute('transform','translate('+x(t)+',0)');
  E('Point').setAttribute('fill',onFront?frontGray:isMeta(t)?t<cut?blue:orange:sea);
  E('Point').setAttribute('cy',y(onFront?front.y:isMeta(t)?m.y:f.level(t)));
  const field=(s,v)=>'<div>'+s+'<strong>'+v+'</strong></div>';
- tip.innerHTML='<b>'+str(t)+'</b><small>'+esc(d)+'</small>'+field('Meta record',num(m.y))+field('Llama trend',num(fitL.line(t)))+field('Global frontier',num(front.y))+(t<cut?field('Meta − frontier',sg(m.y-front.y)):field('Synthetic Meta',num(f.level(t)))+field('Meta − synthetic',sg(f.gap(t)))+(E('Shade').checked?'<div class="ev-range-field">All controls <strong>'+span(b.lo,b.hi)+'</strong></div><div class="ev-range-field">All gaps <strong>'+span(b.lower,b.upper,sg)+'</strong></div>':''));
+ const fields=[field('Meta record',num(m.y))];
+ if(showTrend)fields.push(field('Llama trend',num(fitL.line(t))));
+ if(showFrontier)fields.push(field('Global frontier',num(front.y)));
+ if(t<cut){
+  if(showFrontier)fields.push(field('Meta − frontier',sg(m.y-front.y)));
+ }else{
+  fields.push(field('Synthetic Meta',num(f.level(t))),field('Meta − synthetic',sg(f.gap(t))));
+  if(shaded)fields.push('<div class="ev-range-field">All controls <strong>'+span(b.lo,b.hi)+'</strong></div><div class="ev-range-field">All gaps <strong>'+span(b.lower,b.upper,sg)+'</strong></div>');
+ }
+ tip.innerHTML='<b>'+str(t)+'</b><small>'+esc(d)+'</small>'+fields.join('');
  tip.hidden=false;tip.style.left=Math.max(0,Math.min(W-tip.offsetWidth,px+tip.offsetWidth+15<W?px+12:px-tip.offsetWidth-12))+'px';
  tip.style.top=Math.max(0,Math.min(H-tip.offsetHeight, W<540?(py<H/2?H-tip.offsetHeight:0):py-tip.offsetHeight/2))+'px';
 }
 svg.addEventListener('pointerdown',hover);svg.addEventListener('pointermove',hover);
 svg.addEventListener('pointerleave',e=>{if(e.pointerType!=='touch')hide()});
 document.addEventListener('pointerdown',e=>{if(!svg.contains(e.target))hide()});
-select.onchange=refreshEvents;E('Zoom').onchange=draw;E('Shade').onchange=draw;
+select.onchange=refreshEvents;
+for(const id of ['Zoom','Shade','ShowTrend','ShowFrontier'])E(id).onchange=draw;
 E('CSV').onclick=()=>{
  const f=active;
  const header=['Date','Lab','Record','ECI','Period','Cutoff','Comparison','Weight','Lab pre slope','Lab post slope','Llama trend ECI','Meta best ECI','Synthetic ECI','Meta minus synthetic ECI','Weighted post slope','Peer slope on Muse dates','Min synthetic ECI','Max synthetic ECI','Min Meta gap ECI','Max Meta gap ECI','Min effect own dates ECI per year','Max effect own dates ECI per year','Min effect Muse dates ECI per year','Max effect Muse dates ECI per year','Source','Snapshot','Global frontier ECI','Frontier model'];
@@ -1668,7 +1699,7 @@ E('CSV').onclick=()=>{
  download(new Blob([csv],{type:'text/csv;charset=utf-8'}),'Meta-records-'+select.value+'.csv');
 };
 E('PNG').onclick=()=>{
- const f=active,sel=select.value,shaded=E('Shade').checked,copy=svg.cloneNode(true),{W:w,H:h}=scene;
+ const f=active,sel=select.value,copy=svg.cloneNode(true),{W:w,H:h,showTrend,showFrontier,shaded}=scene;
  copy.querySelector('#evMarker')?.remove();copy.setAttribute('width',w);
  const u=URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(copy)],{type:'image/svg+xml'})),img=new Image();
  img.onload=()=>{
@@ -1676,7 +1707,11 @@ E('PNG').onclick=()=>{
   canvas.width=W*2;canvas.height=H*2;const a=canvas.getContext('2d');a.scale(2,2);a.fillStyle='white';a.fillRect(0,0,W,H);
   a.fillStyle=inkEv;a.font='bold 22px Arial';a.fillText('Meta after Llama 4 · record-setting releases',26,32);
   a.fillStyle=grayEv;a.font='14px Arial';a.fillText(f.label+'    ·    Pre-cutoff slope for both    '+num(target)+' ECI/year',26,56);
-  let off=26;for(const [title,c,d] of [['Llama',blue],['Muse',orange],['Llama trend',sky,true],['Global frontier',frontGray,true],['Synthetic Meta',sea],['Cutoff',red,true]]){
+  const keys=[['Llama',blue],['Muse',orange]];
+  if(showTrend)keys.push(['Llama trend',sky,true]);
+  if(showFrontier)keys.push(['Global frontier',frontGray,true]);
+  keys.push(['Synthetic Meta',sea],['Cutoff',red,true]);
+  let off=26;for(const [title,c,d] of keys){
    a.lineWidth=2.6;a.strokeStyle=c;a.setLineDash(d?[6,4]:[]);a.beginPath();a.moveTo(off,81);a.lineTo(off+23,81);a.stroke();a.fillText(title,off+29,86);off+=a.measureText(title).width+51;
   }
   if(shaded){
@@ -1686,7 +1721,7 @@ E('PNG').onclick=()=>{
   a.drawImage(img,(W-w)/2,99);
   a.fillStyle=inkEv;a.font='bold 14px Arial';a.fillText('Post-cutoff slopes on each lab’s dates   ·   Muse '+num(fitM.beta)+'   ·   Peer mix '+num(f.rate)+' ECI/year',26,H-86);
   a.fillStyle=grayEv;a.font='13px Arial';a.fillText('Feasible annual effects   ·   Each lab’s dates    '+span(annualLimits[0].left,annualLimits[0].right,sg)+'    ·    Muse dates    '+span(annualLimits[1].left,annualLimits[1].right,sg)+' ECI/year',26,H-62);
-  a.fillText(shaded?'Shading shows the full range of control scores at each date. Different peer mixes can set the edges.':'Fixed peer weights applied to record gains since the cutoff. Grey steps show the global ECI frontier.',26,H-40);
+  a.fillText(shaded?'Shading shows the full range of control scores at each date. Different peer mixes can set the edges.':'Fixed peer weights applied to record gains since the cutoff.'+(showFrontier?' Grey steps show the global ECI frontier.':''),26,H-40);
   a.font='12px Arial';a.fillText('Source   Epoch AI, epoch.ai/eci   ·   CC BY 4.0   ·   December 23, 2026',26,H-16);
   canvas.toBlob(blob=>download(blob,'Meta-record-chart-'+sel+'.png'));URL.revokeObjectURL(u);
  };img.src=u;

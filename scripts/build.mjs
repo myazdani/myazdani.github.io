@@ -52,7 +52,8 @@ output('index.html', render(`<section class="home-intro" aria-labelledby="home-t
 
 for (const post of posts) {
   const schema = { '@context':'https://schema.org', '@type':'BlogPosting', headline:post.title, description:post.description, datePublished:post.date, author:{ '@type':'Person', name, url:base + '/about/' }, mainEntityOfPage:base + post.url };
-  const extra = `<meta property="article:published_time" content="${post.publishedAt || `${post.date}T12:00:00-08:00`}"><script type="application/ld+json">${JSON.stringify(schema).replaceAll('<','\\u003c')}</script>`;
+  const sharePreview = post.sharePreview && post.preview ? `<meta property="og:image" content="${escape(new URL(post.preview, base).href)}"><meta property="og:image:alt" content="${escape(post.preview_alt || post.title)}"><meta name="twitter:card" content="summary_large_image">` : '';
+  const extra = `${sharePreview}<meta property="article:published_time" content="${post.publishedAt || `${post.date}T12:00:00-08:00`}"><script type="application/ld+json">${JSON.stringify(schema).replaceAll('<','\\u003c')}</script>`;
   output(`posts/${post.slug}/index.html`, render(`<a class="back-link" href="/"><span aria-hidden="true">←</span> All notes</a>
 <article><header class="article-header"><div class="eyebrow">${escape(post.tags.filter(t=>t!=='Interactive').join(' / '))}${post.tags.includes('Interactive')?' · An interactive essay':''}</div><h1>${escape(post.title)}</h1>${post.subtitle?`<p class="article-subtitle">${escape(post.subtitle)}</p>`:''}<div class="article-meta"><span>By ${name}</span><span class="meta-divider" aria-hidden="true"></span><time datetime="${post.publishedAt || post.date}">${formatDate(post.date)}</time><span class="meta-divider" aria-hidden="true"></span><span>${post.minutes} min read${post.project?' + interactive':''}</span></div><div class="post-meta">${post.legacy?'':tags(post)}</div></header>
 <div class="article-body">${post.html}${post.sourceURL?`<p class="source-note">Originally published on <a href="${escape(post.sourceURL)}">Refined Computing</a>.</p>`:''}<div class="article-end"><a href="/">← Back to all notes</a><button class="copy-link" type="button" data-copy-link>Copy link</button></div><span class="copy-status" role="status" aria-live="polite"></span></div></article>`, { title:`${post.title} — ${name}`, desc:post.description, path:post.url, type:'article', extra }));
@@ -94,4 +95,5 @@ for (const [path, content] of outputs) {
 }
 await cp(resolve(root,'assets'),resolve(root,'dist/assets'),{recursive:true});
 await cp(resolve(root,'stock-returns'),resolve(root,'dist/stock-returns'),{recursive:true});
+await cp(resolve(root,'eci'),resolve(root,'dist/eci'),{recursive:true});
 console.log(`Built ${posts.length} post${posts.length===1?'':'s'} and ${outputs.size} static files.`);

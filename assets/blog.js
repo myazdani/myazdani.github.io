@@ -5,7 +5,26 @@ for (const frame of document.querySelectorAll('.interactive-frame')) {
   const fit = () => {
     try {
       const doc = frame.contentDocument;
-      if (!doc?.body) return;
+      if (!doc?.body || doc.URL === 'about:blank') return;
+      // Embed the relevant part of the single ECI study next to its discussion.
+      // The standalone study owns the data, charts, and all recomputation.
+      if (frame.dataset.project === 'eci' && !doc.getElementById('blog-embed-style') && doc.getElementById('recordsStudy')) {
+        const style = doc.createElement('style');
+        style.id = 'blog-embed-style';
+        style.textContent = `
+          main {padding: 16px 20px 8px}
+          main > :not(#recordsStudy) {display: none}
+          #recordsStudy, #jointStudy, #recordsStudy .jt-block {margin: 0; padding: 0; border: 0}
+          #recordsStudy #evTools, #recordsStudy .jt-controls {margin-top: 0; padding-top: 0; border-top: 0}
+          @media(max-width: 700px) {main {padding: 14px 10px 6px}}
+        ` + (frame.dataset.view === 'score' ? `
+          #recordsStudy > :not(#jointStudy), #jointStudy > :not(.jt-block),
+          .jt-block > :is(h4, .jt-para, .jt-tabs, .ev-note:not(#jtHelp)) {display: none}
+        ` : `
+          #recordsStudy > :not(#evTools, .ev-top), .ev-note a[href="#evBounds"] {display: none}
+        `);
+        doc.head.append(style);
+      }
       if (['stock-returns', 'revenue-per-employee'].includes(frame.dataset.project) && !doc.getElementById('blog-embed-style')) {
         const style = doc.createElement('style');
         style.id = 'blog-embed-style';

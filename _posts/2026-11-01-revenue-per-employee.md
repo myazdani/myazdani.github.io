@@ -51,4 +51,4 @@ The 2026 view includes reported fiscal years, estimates, and projections. Check 
 
 ## Sources and reproducibility
 
-The [original analysis](https://www.derrickongchin.com/analysis/ai-efficiency-era), source CSVs, supplementary streaming and media data, and company-specific source links are available in the interactive project. The implementation is also available in the [GitHub repository](https://github.com/myazdani/revenue-per-employee).
+The [original analysis](https://www.derrickongchin.com/analysis/ai-efficiency-era), source CSVs, supplementary streaming and media data, and company-specific source links are available in the interactive project. The implementation is also available in the [project folder on GitHub](https://github.com/myazdani/myazdani.github.io/tree/master/revenue-per-employee).

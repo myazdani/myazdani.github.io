@@ -97,5 +97,6 @@ for (const [path, content] of outputs) {
 }
 await cp(resolve(root,'assets'),resolve(root,'dist/assets'),{recursive:true});
 await cp(resolve(root,'stock-returns'),resolve(root,'dist/stock-returns'),{recursive:true});
+await cp(resolve(root,'revenue-per-employee'),resolve(root,'dist/revenue-per-employee'),{recursive:true});
 await cp(resolve(root,'eci'),resolve(root,'dist/eci'),{recursive:true});
 console.log(`Built ${posts.length} post${posts.length===1?'':'s'} and ${outputs.size} static files.`);

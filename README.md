@@ -3,8 +3,8 @@
 A static blog with Markdown posts, shared layouts, RSS, and embedded interactive
 projects. Published at https://myazdani.github.io/ using the existing `master`
 branch. The standalone `/stock-returns/` project keeps its original URL and code.
-The `/revenue-per-employee/` project is hosted by its separate GitHub Pages
-repository and is embedded in its own blog post. Its source remains independent.
+The [revenue per employee chart](revenue-per-employee/) lives here and is embedded
+in its blog post at the same public path as before.
 
 ## Add a post
 
@@ -19,9 +19,7 @@ The build updates the homepage, post pages, RSS feed, and sitemap. GitHub Pages
 serves the checked-in HTML directly; `.nojekyll` disables an additional Jekyll
 build. No backend or paid service is required. `dist/` is a complete ignored
 copy of the blog for local preview; generated pages at the repository root are
-published. For local previews of the separate revenue-per-employee project,
-copy that repository's public files into `dist/revenue-per-employee/` after
-building. Production embeds use its existing GitHub Pages URL.
+published. The preview includes the revenue per employee chart and its data.
 
 To include an existing project, link to it or copy the `interactive-embed`
 block from the first post. Same-origin project frames resize to fit their

@@ -30,4 +30,4 @@ The end-to-end experiment trains 410M-class target models on selected C4 sequenc
 
 The results are promising, but this is an initial study rather than a scaling claim. The cost and quality trade-off still needs validation across larger candidate pools, downstream tasks, and multi-stage cascades. The manuscript is currently marked as under review at COLM 2026.
 
-[Project page and materials on GitHub](https://github.com/myazdani/data-selection-site) · [Working paper (PDF)](https://github.com/myazdani/data-selection-site/blob/main/colm2026-paper.pdf) · [CoLoR-Filter paper](https://arxiv.org/abs/2406.10670)
+[Research note](/data-selection-site/) · [Working paper (PDF)](/data-selection-site/colm2026-paper.pdf) · [Source on GitHub](https://github.com/myazdani/myazdani.github.io/tree/master/data-selection-site) · [CoLoR-Filter paper](https://arxiv.org/abs/2406.10670)

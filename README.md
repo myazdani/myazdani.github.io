@@ -6,6 +6,8 @@ branch. The standalone `/stock-returns/` project keeps its original URL and code
 The [revenue per employee chart](revenue-per-employee/) lives here and is embedded
 in its blog post at the same public path as before.
 
+The [data selection research note](data-selection-site/) includes its working paper and figure. The local preview serves all three at `/data-selection-site/`.
+
 ## Add a post
 
 1. Copy `_posts/2026-11-01-stock-returns.md` to a new dated filename.

@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Model-based data selection for LLM training." />
+    <title>Model-based data selection for LLM training</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="wrap">
+      <article>
+        <header class="article-header">
+          <p class="kicker">Research note</p>
+          <h1>Model-based data selection for LLM training</h1>
+          <p class="dek">Using tiny language models to select training data for large language models. <a href="colm2026-paper.pdf">Read the working paper.</a></p>
+          <p class="byline">Mehrdad Yazdani · <a href="https://x.com/crude2refined" target="_blank" rel="noreferrer">X</a> · <a href="https://www.linkedin.com/in/yazdani/" target="_blank" rel="noreferrer">LinkedIn</a></p>
+        </header>
+
+        <section>
+          <h2>Context</h2>
+          <p>Although the training data for LLMs is popularly characterized as “the entire internet”, in practice great care and effort is needed to prepare high quality datasets. Our objective is to select a data <i>S</i> of size <i>n</i> targeting downstream metrics.</p>
+          <p><a href="https://arxiv.org/abs/2406.10670">The CoLoR filter trains</a> a pair of small auxiliary LLMs: Pr(<i>x</i> | marginal) trained on the available training data, followed by Pr(<i>x</i> | conditional) fine-tuned on the downstream task. The auxiliary models are then used to select the <i>n</i> training sequences <i>x</i> with the smallest scores: −log Pr(<i>x</i> | conditional) + log Pr(<i>x</i> | marginal).</p>
+        </section>
+
+        <section>
+          <h2>Cascading ablated auxiliary models</h2>
+          <p>After training the auxiliary models, the CoLoR filter is bottlenecked by inference, which can be very large (i.e. “the entire internet”). To improve throughput, we propose cascading with ablated auxiliary models.</p>
+          <p class="process"><strong>Available data</strong> → <strong>cheap ablated score</strong> → <strong>shortlist</strong> → <strong>full CoLoR score</strong></p>
+          <figure>
+            <img class="paper-figure" src="eval_loss_books_hard_source.png" alt="Hard-source Books validation loss comparing hard-positive only, hard PN cascade, and hard PN mixture control." />
+            <figcaption>Figure from the <a href="colm2026-paper.pdf">COLM-2026 paper</a>: Hard-source Books validation loss.</figcaption>
+          </figure>
+          <p>The figure shows the downstream Books validation loss for three 410M models with C4 data trained around the selection threshold:</p>
+          <ul>
+            <li>Random baseline (black line): trained on 100K randomly sampled sequences</li>
+            <li>CoLoR baseline (blue line; averaged over 3 seeds): 100K sequences selected by the CoLoR filter</li>
+            <li>Cascade (orange line; averaged over 3 seeds): 100K sequences selected by the proposed cascade</li>
+          </ul>
+          <p>The 100K sequences selected by the cascade have only a 0.49 Jaccard similarity with the 100K samples selected by the CoLoR filter, yet achieve slightly improved loss. See the <a href="colm2026-paper.pdf">paper</a> for more details.</p>
+        </section>
+
+        <section>
+          <h2>Next steps</h2>
+          <p>Based on our initial findings, we see several axes of improving model-based data filtering:</p>
+          <ul>
+            <li><strong>Cheap scoring:</strong> iterate beyond block-layer ablations, including sequence length sensitivity</li>
+            <li><strong>Multi-stage cascades:</strong> remove obvious bad examples before expensive full scoring</li>
+            <li><strong>Uncertainty-aware selection:</strong> incorporate uncertainty to improve selection for downstream metrics</li>
+          </ul>
+          <p>While further iterations are needed to validate real improvement in CE loss, we hypothesize that the point estimate in CoLoR limits selection quality by not using uncertainty in data selection.</p>
+        </section>
+      </article>
+    </main>
+
+    <footer class="footer"><div class="wrap">Model-based data selection for LLM training · <a href="colm2026-paper.pdf">Paper PDF</a></div></footer>
+  </body>
+</html>

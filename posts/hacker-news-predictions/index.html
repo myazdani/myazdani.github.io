@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f7f4">
+  <meta name="description" content="The majority had a nine-point lead. Removing one question gave the minority a 35-point lead. What should count as one observation?">
+  <title>How good is Hacker News at predicting the future? — Mehrdad Yazdani</title>
+  <link rel="canonical" href="https://myazdani.github.io/posts/hacker-news-predictions/">
+  <link rel="alternate" type="application/rss+xml" title="Mehrdad Yazdani: Quickly Noted" href="/feed.xml">
+  <link rel="stylesheet" href="/assets/blog.css">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="How good is Hacker News at predicting the future? — Mehrdad Yazdani">
+  <meta property="og:description" content="The majority had a nine-point lead. Removing one question gave the minority a 35-point lead. What should count as one observation?">
+  <meta property="og:url" content="https://myazdani.github.io/posts/hacker-news-predictions/">
+  <meta property="og:site_name" content="Mehrdad Yazdani: Quickly Noted">
+  <meta property="article:published_time" content="2026-12-27T12:00:00-08:00"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"How good is Hacker News at predicting the future?","description":"The majority had a nine-point lead. Removing one question gave the minority a 35-point lead. What should count as one observation?","datePublished":"2026-12-27","author":{"@type":"Person","name":"Mehrdad Yazdani","url":"https://myazdani.github.io/about/"},"mainEntityOfPage":"https://myazdani.github.io/posts/hacker-news-predictions/"}</script>
+  <script src="/assets/blog.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header wrap">
+    <a class="wordmark" href="/" aria-label="Mehrdad Yazdani, home">Mehrdad Yazdani</a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="/" aria-current="page">Notes</a>
+      <a href="/about/" >About</a>
+    </nav>
+  </header>
+  <main id="main" class="wrap"><a class="back-link" href="/"><span aria-hidden="true">←</span> All notes</a>
+<article><header class="article-header"><div class="eyebrow">Forecasting / ML evaluation · An interactive essay</div><h1>How good is Hacker News at predicting the future?</h1><p class="article-subtitle">80 forecasts, 21 questions, and one question that flips the result</p><div class="article-meta"><span>By Mehrdad Yazdani</span><span class="meta-divider" aria-hidden="true"></span><time datetime="2026-12-27T12:00:00-08:00">December 27, 2026</time><span class="meta-divider" aria-hidden="true"></span><span>5 min read</span></div><div class="post-meta"><span class="tag">Forecasting</span> <span class="tag">ML evaluation</span> <span class="tag">Interactive</span></div></header>
+<div class="article-body"><p>At the end of 2022, seventeen people in a <a href="https://news.ycombinator.com/item?id=34125628">Hacker News thread</a> made predictions I could interpret as answers to the same question. Would China invade Taiwan in 2023? Thirteen said no. Four said yes.</p>
+<p>The thirteen were right. How many observations should that give us about the wisdom of crowds?</p>
+<p>I followed the links in <a href="https://news.ycombinator.com/item?id=50977627">this year&#39;s predictions thread</a> and hand-scored <strong>80 forecasts from 61 commenters</strong> across 21 questions. The forecasts covered 2021 through 2026. I knew the outcomes when I chose the questions, so this is an exploratory sample. It can&#39;t tell us how accurate Hacker News is overall.</p>
+<h2>One question flips the result</h2>
+<p>On seven questions, people disagreed and one side had more votes. I counted each forecast once. Try excluding the largest group.</p>
+<link rel="stylesheet" href="/assets/hn/study.css">
+<div id="comparison">
+<label><input type="checkbox" id="omit"> Exclude the 2023 Taiwan question</label>
+<div id="bars" aria-live="polite"></div>
+<noscript>Majority and minority accuracy were 55.9% and 46.7%. Excluding Taiwan in 2023, they were 28.6% and 63.6%.</noscript>
+</div>
+
+<p>The other six questions stayed exactly the same. What changed was how much influence one outcome had on the comparison. The Taiwan question supplied 13 of the majority&#39;s 19 correct calls.</p>
+<p>If I get one vote per question and always follow the majority, I get <strong>3 of the 7 contested questions right</strong>. On ten more questions, everyone in the sample agreed. They got five right. The remaining four were ties.</p>
+<h2>What if I just read the top comment?</h2>
+<p>Picking the highest-ranked forecast for each question yielded <strong>11 correct answers out of 21</strong>. Taking a random forecast per question would average about 10.3 correct answers. That&#39;s a difference of less than one question.</p>
+<p>Across individual forecasts, the upper half of each thread scored 18/37 and the lower half scored 23/43. I used the <a href="https://github.com/HackerNews/API">display order</a> when I collected the threads. I don&#39;t know the historical vote counts or what order readers saw at the time.</p>
+<p>I also looked for familiar names. Of 830 authors who posted top-level comments across the archive, only 45 appeared in multiple years. Returning participants got 2 of 7 scored calls right, compared with 39 of 73 for newcomers. Nobody had scored forecasts in two different years in my sample. That leaves too little evidence to measure persistent skill. I couldn&#39;t verify professional expertise from the comments either.</p>
+<h2>Inspect the forecasts</h2>
+<p>Open a question to see each prediction and its original comment. The bars count people on each side. The last column shows what happened.</p>
+<div id="questions">
+<div class="controls"><label>Year <select id="year"><option value="">All years</option></select></label><label>Votes <select id="split"><option value="">All questions</option><option>Contested</option><option>Unanimous</option><option>Tied</option></select></label></div>
+<div id="count" role="status"></div>
+<div class="labels"><span>Question</span><span><b>Yes</b> / No</span><span>Actual</span></div>
+<div id="events"></div>
+</div>
+<script src="/assets/hn/study.js" defer></script>
+
+<p>I scored individual implications of a comment. For instance, <a href="https://news.ycombinator.com/item?id=29749510">one commenter</a> predicted both an invasion of Ukraine and little resistance. Only the invasion counts toward that question. A forecast of Bitcoin reaching $200,000 also counts as a yes for crossing $150,000. The 2026 observation covers only the already resolved <a href="https://ir.spacex.com/">SpaceX IPO</a>.</p>
+<h2>Right idea, wrong year?</h2>
+<p>Of the eight questions from 2021 and 2022, four events happened on time. Three more milestones came later.</p>
+<ul>
+<li><strong>One year late.</strong> <a href="https://www.space.com/spacex-starship-first-space-launch">Starship flew</a> in April 2023.</li>
+<li><strong>Two years late.</strong> <a href="https://www.apple.com/newsroom/2024/01/apple-vision-pro-available-in-the-us-on-february-2/">Apple shipped Vision Pro</a> in February 2024.</li>
+<li><strong>Three years late.</strong> <a href="https://www.coinglass.com/currencies/BTC/historical-data">Bitcoin crossed $100,000</a> in December 2024.</li>
+</ul>
+<p>The eighth question concerned control of the Senate in the 2022 election. A later election couldn&#39;t change the answer. Extending a deadline gives milestones more chances to happen, so I kept the original scores.</p>
+<h2>Can a simple rule do better?</h2>
+<p>The commenters got <strong>41 of 80</strong> forecasts right. If I&#39;d answered no every time, I&#39;d have gotten 55 right. But count each question once and that rule gets <strong>12 of 21</strong>. A handful of popular questions about events that never happened made skepticism look especially good.</p>
+<p>For the four Bitcoin questions, I also tried projecting the preceding December-to-December percentage change forward along a steady path. That got three thresholds right against one for the majority. Two thresholds share the same 2025 price path. Four questions provide very little independent evidence.</p>
+<h2>Predicting who will be right</h2>
+<p>I trained a logistic regression on 2021 and 2022, predicted 2023, then added each completed year before predicting the next. The model estimated the probability that a forecast would be correct. It used log comment length and whether the author had participated before. A second version added the yes or no prediction.</p>
+<p>Here are the results for the 52 later forecasts. The Brier score averages squared probability errors. Lower scores are better.</p>
+<table>
+<thead>
+<tr>
+<th align="left">Model</th>
+<th align="right">Per forecast</th>
+<th align="right">Per question</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">Constant 50%</td>
+<td align="right">0.250</td>
+<td align="right">0.250</td>
+</tr>
+<tr>
+<td align="left">Prior accuracy</td>
+<td align="right">0.304</td>
+<td align="right">0.290</td>
+</tr>
+<tr>
+<td align="left">Length and prior participation</td>
+<td align="right">0.258</td>
+<td align="right"><strong>0.236</strong></td>
+</tr>
+<tr>
+<td align="left">Add yes or no</td>
+<td align="right">0.288</td>
+<td align="right">0.244</td>
+</tr>
+<tr>
+<td align="left">Always expect no</td>
+<td align="right"><strong>0.212</strong></td>
+<td align="right">0.385</td>
+</tr>
+</tbody></table>
+<p>The last row went from best to worst when I averaged the errors within each question first. The small advantage for comment metadata over a constant 50% also depends on how I weight the data.</p>
+<p>If I&#39;m deciding whose prediction to follow on a new question, I&#39;d give each question equal weight. For the next round, I&#39;d freeze the questions, deadlines and scoring rules before knowing the outcomes. Then I&#39;d test whether reading the comments helps beyond knowing how often similar events happen.</p>
+<p><a href="/assets/hn/forecasts.csv">Download all 80 forecasts</a> · <a href="/assets/hn/analyze.py">Analysis code</a> · <a href="https://github.com/myazdani/myazdani.github.io/tree/master/assets/hn">Methods and outcome sources</a></p>
+<div class="article-end"><a href="/">← Back to all notes</a><button class="copy-link" type="button" data-copy-link>Copy link</button></div><span class="copy-status" role="status" aria-live="polite"></span></div></article></main>
+  <footer class="site-footer wrap">
+    <span>© 2026 Mehrdad Yazdani</span>
+    <span><a href="/feed.xml">RSS feed <span aria-hidden="true">↗</span></a><span class="footer-dot" aria-hidden="true">·</span><a href="https://github.com/myazdani/myazdani.github.io">Source <span aria-hidden="true">↗</span></a></span>
+  </footer>
+</body>
+</html>
+

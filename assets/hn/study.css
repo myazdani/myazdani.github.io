@@ -1,0 +1,26 @@
+#comparison,#questions{--yes:#166f68;--no:#a84c22;margin:22px 0 30px;font-size:15px;font-variant-numeric:tabular-nums}
+#comparison{background:white;padding:clamp(15px,4vw,28px);border:1px solid var(--line)}
+#comparison label,.controls{display:flex;align-items:center;gap:9px;cursor:pointer;flex-wrap:wrap}
+#comparison input{width:18px;height:18px;accent-color:var(--yes);margin:0}
+#bars .pair,.controls{display:flex;justify-content:space-between;align-items:baseline;margin:14px 0 4px}
+#bars strong{font-size:19px}
+#bars small,#count,.labels,.votes,.source{color:var(--muted);font-size:13px}
+#bars .track,.votes i{display:block;background:var(--surface);height:14px}
+#bars i,.votes em{display:block;height:100%;background:var(--yes)}
+#bars .track:last-of-type i,.votes i{background:var(--no)}
+#bars small{display:block;margin-top:16px}
+.controls select{font:inherit;color:inherit;background:white;border:1px solid #ccc9c0;border-radius:4px;padding:6px}
+#questions summary,.labels{display:grid;grid-template-columns:1fr 22% 49px;gap:12px;align-items:center;line-height:1.4;padding:13px 0}
+#questions summary{cursor:pointer;list-style:none}
+#questions summary::-webkit-details-marker{display:none}
+#questions summary:hover,.source a,.labels b,.votes b{color:var(--yes)}
+#questions details{border-top:1px solid #d9d7d0}
+#questions summary>span:first-child{padding-left:18px;position:relative}
+#questions summary>span:first-child:before{content:'+';position:absolute;left:0;color:var(--muted)}
+#questions details[open] summary>span:first-child:before{content:'−'}
+.votes,.labels span:nth-child(2){text-align:center;color:var(--no)}
+.votes i{height:6px;margin:3px 0}
+.source{display:flex;flex-wrap:wrap;gap:6px 14px;padding:0 0 14px 18px}
+.source a{display:inline-block;padding:4px 0}
+#questions summary>strong,.labels span:last-child{text-align:right}
+@media(max-width:490px){#questions{font-size:14px}#questions summary,.labels{gap:7px;grid-template-columns:1fr 21% 39px}.controls label{display:grid}.controls select{min-height:42px}}

@@ -1,0 +1,43 @@
+Years per author Counter({1: 785, 2: 37, 3: 7, 4: 1})
+All 41 / 80 0.5125
+First half 18 / 37 0.4865
+Second half 23 / 43 0.5349
+Prior participant 2 / 7 0.2857
+New 39 / 73 0.5342
+Yes 18 / 50 0.36
+No 23 / 30 0.7667
+Mean accuracy, equal event weights 0.48879551820728284
+Highest ranked 11 / 21 0.5238
+Majority 8 / 17 0.4706
+Contested majority 3 / 7 0.4286
+Majority voters 19 / 34 0.5588
+Minority voters 7 / 15 0.4667
+constant Brier by claim and by event 0.25 0.25
+training mean Brier by claim and by event 0.3037 0.2898
+metadata Brier by claim and by event 0.2578 0.2361
+metadata + yes/no Brier by claim and by event 0.2882 0.2444
+no event Brier by claim and by event 0.2115 0.3846
+Omitting Taiwan 2023
+All 28 / 63 0.4444
+First half 13 / 31 0.4194
+Second half 15 / 32 0.4688
+Prior participant 1 / 5 0.2
+New 27 / 58 0.4655
+Yes 18 / 46 0.3913
+No 10 / 17 0.5882
+Mean accuracy, equal event weights 0.475
+Highest ranked 10 / 20 0.5
+Majority 7 / 16 0.4375
+Contested majority 2 / 6 0.3333
+Majority voters 6 / 21 0.2857
+Minority voters 7 / 11 0.6364
+constant Brier by claim and by event 0.25 0.25
+training mean Brier by claim and by event 0.277 0.2794
+metadata Brier by claim and by event 0.228 0.2265
+metadata + yes/no Brier by claim and by event 0.2412 0.2297
+no event Brier by claim and by event 0.3143 0.4167
+btc100 projected 48675 trend 0 majority 1 actual 0
+btc70 projected 88502 trend 1 majority 1 actual 1
+btc50down projected 244248 trend 0 majority 1 actual 0
+btc150 projected 244248 trend 1 majority 1 actual 0
+2021-22 event occurrence by grace period [4, 5, 6, 7]

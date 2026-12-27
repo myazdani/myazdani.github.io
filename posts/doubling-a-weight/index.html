@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f7f4">
+  <meta name="description" content="Both neurons predict 12. One has a gradient of 3 and the other has a gradient of 6. How far apart will they be after one step of SGD?">
+  <title>Two ways to double a weight — Mehrdad Yazdani</title>
+  <link rel="canonical" href="https://myazdani.github.io/posts/doubling-a-weight/">
+  <link rel="alternate" type="application/rss+xml" title="Mehrdad Yazdani: Quickly Noted" href="/feed.xml">
+  <link rel="stylesheet" href="/assets/blog.css">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Two ways to double a weight — Mehrdad Yazdani">
+  <meta property="og:description" content="Both neurons predict 12. One has a gradient of 3 and the other has a gradient of 6. How far apart will they be after one step of SGD?">
+  <meta property="og:url" content="https://myazdani.github.io/posts/doubling-a-weight/">
+  <meta property="og:site_name" content="Mehrdad Yazdani: Quickly Noted">
+  <meta property="article:published_time" content="2026-12-27T13:00:00-08:00"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Two ways to double a weight","description":"Both neurons predict 12. One has a gradient of 3 and the other has a gradient of 6. How far apart will they be after one step of SGD?","datePublished":"2026-12-27","author":{"@type":"Person","name":"Mehrdad Yazdani","url":"https://myazdani.github.io/about/"},"mainEntityOfPage":"https://myazdani.github.io/posts/doubling-a-weight/"}</script>
+  <script src="/assets/blog.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header wrap">
+    <a class="wordmark" href="/" aria-label="Mehrdad Yazdani, home">Mehrdad Yazdani</a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="/" aria-current="page">Notes</a>
+      <a href="/about/" >About</a>
+    </nav>
+  </header>
+  <main id="main" class="wrap"><a class="back-link" href="/"><span aria-hidden="true">←</span> All notes</a>
+<article><header class="article-header"><div class="eyebrow">Machine learning / Optimization · An interactive essay</div><h1>Two ways to double a weight</h1><p class="article-subtitle">What happens to the gradient when the forward passes agree?</p><div class="article-meta"><span>By Mehrdad Yazdani</span><span class="meta-divider" aria-hidden="true"></span><time datetime="2026-12-27T13:00:00-08:00">December 27, 2026</time><span class="meta-divider" aria-hidden="true"></span><span>5 min read</span></div><div class="post-meta"><span class="tag">Machine learning</span> <span class="tag">Optimization</span> <span class="tag">Interactive</span></div></header>
+<div class="article-body"><link rel="stylesheet" href="/assets/doubling/weight.css">
+
+<p>Take a single ReLU neuron with input 3 and weight 2. I double the weight. The output goes from 6 to 12. What happens to the gradient of the output with respect to the weight?</p>
+<p>Here are two ways to do it in PyTorch. I store the doubled weight in <i>a</i>. For <i>b</i>, I keep the original weight and multiply it by two in the forward pass.</p>
+<pre><code class="language-python">from torch import relu, tensor
+
+a = tensor(4.0, requires_grad=True)
+b = tensor(2.0, requires_grad=True)
+
+relu(a * 3).backward()
+relu((2 * b) * 3).backward()
+
+print(a.grad.item())  # 3.0
+print(b.grad.item())  # 6.0
+</code></pre>
+<p>These are two parameterizations of the same function. Both neurons compute ReLU(4<i>x</i>) for <strong>every input</strong> <i>x</i>. Even their derivatives with respect to the input agree. At <i>x</i> = 3, both are 4.</p>
+<p>So where did 3 and 6 come from?</p>
+<h2>Which number gets the extra 0.01?</h2>
+<p>Hold the input fixed at 3. Add 0.01 to the number the optimizer gets to change.</p>
+<ul>
+<li><strong>Stored weight.</strong> Moving <i>a</i> from 4 to 4.01 takes the output from 12 to <strong>12.03</strong>.</li>
+<li><strong>In the forward pass.</strong> Moving <i>b</i> from 2 to 2.01 takes the effective weight from 4 to 4.02. The output reaches <strong>12.06</strong>.</li>
+</ul>
+<p>Divide each change in output by 0.01 and you get 3 and 6. In the second version, nudging the parameter by 0.01 changes the weight the neuron sees by 0.02.</p>
+<p>Try changing the multiplier below. At the center of the plot, both models make the same prediction. The slopes there tell you how each one will respond to a small change in its own parameter.</p>
+<figure class="weight-plot" id="weight-plot">
+<div class="weight-demo" hidden>
+<div class="weight-controls">
+<fieldset><legend class="visually-hidden">Transformation</legend>
+<label><input type="radio" name="transform" value="relu" checked><span>ReLU</span></label>
+<label><input type="radio" name="transform" value="l2"><span>L₂ normalization</span></label>
+<label><input type="radio" name="transform" value="ln"><span>LayerNorm</span></label>
+</fieldset>
+<label class="weight-scale" for="weight-factor">Multiplier <input id="weight-factor" type="range" min="1" max="4" step="0.1" value="2"><span data-value="scale">2×</span></label>
+</div>
+<div class="weight-values" aria-live="polite" aria-atomic="true">
+<div><span>Shared output</span><strong data-value="output"></strong></div>
+<div class="weight-a"><span>Slope for <i>a</i></span><strong data-value="stored"></strong></div>
+<div class="weight-b"><span>Slope for <i>b</i></span><strong data-value="forward"></strong></div>
+</div>
+<svg role="img" aria-label="Output as a function of a change to the first stored weight"></svg>
+<div class="weight-note" data-value="note"></div>
+</div>
+<img class="weight-fallback" src="/assets/doubling/preview.svg" width="600" height="375" alt="For ReLU, the two outputs meet at 12. Their slopes are 3 for the stored weight and 6 for multiplication during the forward pass.">
+<figcaption>For normalization I use a column of three weights (2, 1, 0) and the same input, 3. The multiplier scales all three weights. The horizontal axis varies just the first trainable weight. The vertical axis shows the first output. LayerNorm uses unit gain, zero bias and ε = 0.</figcaption>
+</figure>
+<script defer src="/assets/doubling/weight.js"></script>
+
+<h2>The extra factor of two</h2>
+<p>Let <i>f</i> take the effective weight as its argument. It can return one output of a network or the loss on a fixed example. Call the original weight <i>w</i> and the multiplier <i>c</i>.</p>
+<div class="weight-rule" role="group" aria-label="The chain rule for the two parameters">
+<div><span>Store <i>a</i> = <i>cw</i></span><span><i>A</i>(<i>a</i>) = <i>f</i>(<i>a</i>)</span><span><i>A</i>′(<i>cw</i>) = <i>f</i>′(<i>cw</i>)</span></div>
+<div><span>Keep <i>b</i> = <i>w</i></span><span><i>B</i>(<i>b</i>) = <i>f</i>(<i>cb</i>)</span><span><i>B</i>′(<i>w</i>) = <b><i>c</i></b> <i>f</i>′(<i>cw</i>)</span></div>
+</div>
+
+<p>Both derivatives use the slope of <i>f</i> at the same point, <i>cw</i>. The chain rule supplies the extra <i>c</i> when we differentiate <i>cb</i> with respect to <i>b</i>. This works for any differentiable <i>f</i>.</p>
+<p>So far I’ve compared the two models <em>after</em> doubling. <strong>How does each gradient compare with the one I started with?</strong> That depends on <i>f</i>. For an active ReLU, doubling the weight keeps me on the same straight line. The derivative with respect to <i>a</i> stays at 3. The derivative with respect to <i>b</i> doubles to 6.</p>
+<h2>Why normalization cancels the multiplier</h2>
+<p>When I worked out L₂ normalization on paper, I drew two columns. In both I wrote ∂<i>y</i>/∂<i>z</i> for the derivative of the normalization step. I’d left out <em>where</em> I was evaluating that derivative. Before doubling, the input was <i>z</i> = <i>Wx</i>. After doubling, it was 2<i>z</i>.</p>
+<p>Take a nonzero vector <i>z</i> and divide it by its length. Doubling a vector leaves its direction alone.</p>
+<div class="weight-eq"><i>N</i>(2<i>z</i>) = 2<i>z</i> / ‖2<i>z</i>‖ = <i>N</i>(<i>z</i>)</div>
+
+<p>Differentiate both sides with respect to <i>z</i>. Writing <i>J</i> for the Jacobian of <i>N</i> gives</p>
+<div class="weight-eq">2<i>J</i>(2<i>z</i>) = <i>J</i>(<i>z</i>)</div>
+
+<p>The derivative at twice the length is half as large. Picture pushing the tip of an arrow sideways by a millimeter. Double the arrow’s length and the same push turns it through roughly half the angle.</p>
+<p>Here’s how the derivative of the layer output with respect to its trainable weights changes relative to the original model. I’m doubling the entire matrix <i>W</i> in <i>Wx</i>, with no additive bias.</p>
+<div class="weight-results">
+<table>
+<thead><tr><th scope="col">Layer</th><th scope="col">Store 2<i>W</i></th><th scope="col">Compute 2<i>W</i><br>in the forward pass</th></tr></thead>
+<tbody>
+<tr><th scope="row">Active ReLU</th><td>1×</td><td>2×</td></tr>
+<tr><th scope="row">L₂ normalization</th><td>½×</td><td>1×</td></tr>
+<tr><th scope="row">LayerNorm, ε = 0</th><td>½×</td><td>1×</td></tr>
+</tbody>
+</table>
+</div>
+
+<p>For both normalization layers, the factor of two from the forward pass cancels the half from the Jacobian. <a href="#weight-plot">Try LayerNorm in the plot</a> and move the multiplier. The dashed curve stays put.</p>
+<p>LayerNorm first centers the vector by subtracting its mean. Doubling the input doubles both the centered vector and its standard deviation. This cancellation is exact when the whole input scales together, the variance is nonzero and ε is zero. With the usual ε inside the square root, doubling the input is equivalent to replacing ε with ε/4. The approximation is good when the variance is large compared with ε.</p>
+<h2>One step later</h2>
+<p>Back to the two neurons that predicted 12. Suppose the target is 11 and the loss is ½(<i>y</i> − 11)². The derivative of the loss with respect to the prediction is 1 here, so the loss gradients happen to equal the slopes we just computed.</p>
+<p>Take one step of stochastic gradient descent (SGD) with a learning rate of 0.01 and no momentum or weight decay.</p>
+<div class="weight-results">
+<table>
+<thead><tr><th scope="col">What changed?</th><th scope="col">Stored</th><th scope="col">In forward pass</th></tr></thead>
+<tbody>
+<tr><th scope="row">Trainable weight</th><td>4 → 3.97</td><td>2 → 1.94</td></tr>
+<tr><th scope="row">Effective weight</th><td>4 → 3.97</td><td>4 → 3.88</td></tr>
+<tr><th scope="row">Prediction</th><td>12 → 11.91</td><td>12 → 11.64</td></tr>
+</tbody>
+</table>
+</div>
+
+<p>The second prediction moved <strong>four times as far</strong>. The gradient doubled, so SGD took twice as large a step in <i>b</i>. Each unit of that step then counted twice in the effective weight, 2<i>b</i>.</p>
+<p>To keep the two models in sync under plain SGD on the same examples, I’d divide the second learning rate by the square of the multiplier. Here that means <strong>0.01 / 2² = 0.0025</strong>. Both neurons would then predict 11.91 after the first step.</p>
+<div class="article-end"><a href="/">← Back to all notes</a><button class="copy-link" type="button" data-copy-link>Copy link</button></div><span class="copy-status" role="status" aria-live="polite"></span></div></article></main>
+  <footer class="site-footer wrap">
+    <span>© 2026 Mehrdad Yazdani</span>
+    <span><a href="/feed.xml">RSS feed <span aria-hidden="true">↗</span></a><span class="footer-dot" aria-hidden="true">·</span><a href="https://github.com/myazdani/myazdani.github.io">Source <span aria-hidden="true">↗</span></a></span>
+  </footer>
+</body>
+</html>

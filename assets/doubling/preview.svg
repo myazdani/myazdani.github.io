@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 375" font-family="Arial,sans-serif" font-size="21" fill="#55534e" role="img" aria-labelledby="title desc">
+  <title id="title">Two ways to double a weight</title>
+  <desc id="desc">A change of 0.5 moves the output of a ReLU from 12 to 13.5 for the stored weight, or from 12 to 15 when doubling inside the model.</desc>
+  <rect width="600" height="375" fill="white"/>
+  <text x="17" y="31">Output</text>
+  <path d="M64 57H451 M64 171H451 M64 285H451" stroke="#ddd9d0" stroke-width="1.5"/>
+  <path d="M257.5 57V285" stroke="#9f9a91" stroke-width="1.6" stroke-dasharray="4 5"/>
+  <g text-anchor="end">
+    <text x="49" y="64">15</text>
+    <text x="49" y="178" fill="#242321" font-weight="bold">12</text>
+    <text x="49" y="292">9</text>
+  </g>
+  <path d="M64 228L451 114" stroke="#146a62" stroke-width="6"/>
+  <path d="M64 285L451 57" stroke="#ad481e" stroke-width="6" stroke-dasharray="14 7"/>
+  <circle cx="257.5" cy="171" r="10" fill="#242321" stroke="white" stroke-width="3"/>
+  <g font-weight="bold" font-size="26">
+    <text x="466" y="65" fill="#ad481e">Slope 6</text>
+    <text x="466" y="122" fill="#146a62">Slope 3</text>
+  </g>
+  <g text-anchor="middle">
+    <text x="64" y="316">−0.5</text><text x="257.5" y="316">0</text><text x="451" y="316">+0.5</text>
+    <text x="257.5" y="358">Change to the trainable weight</text>
+  </g>
+</svg>

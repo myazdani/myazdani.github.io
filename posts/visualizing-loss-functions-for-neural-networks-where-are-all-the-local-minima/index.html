@@ -3,12 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f8f7f4">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#201e1c">
   <meta name="description" content="In engineering, finance, and many other computational sciences, we often need to make estimations or decisions based on collected data. In machine learning, for example, we want to build a neural network that “decides” what object is in an image. In real estat">
   <title>Visualizing Loss Functions for Neural Networks: where are all the local minima? — Mehrdad Yazdani</title>
   <link rel="canonical" href="https://myazdani.github.io/posts/visualizing-loss-functions-for-neural-networks-where-are-all-the-local-minima/">
   <link rel="alternate" type="application/rss+xml" title="Mehrdad Yazdani: Quickly Noted" href="/feed.xml">
-  <link rel="stylesheet" href="/assets/blog.css">
+  <link rel="stylesheet" href="/assets/blog.css?v=a8387d7b8c6a">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Visualizing Loss Functions for Neural Networks: where are all the local minima? — Mehrdad Yazdani">
   <meta property="og:description" content="In engineering, finance, and many other computational sciences, we often need to make estimations or decisions based on collected data. In machine learning, for example, we want to build a neural network that “decides” what object is in an image. In real estat">
@@ -23,10 +24,11 @@
     <a class="wordmark" href="/" aria-label="Mehrdad Yazdani, home">Mehrdad Yazdani</a>
     <nav class="site-nav" aria-label="Main navigation">
       <a href="/" aria-current="page">Notes</a>
+      <a href="/#archive">Archive</a>
       <a href="/about/" >About</a>
     </nav>
   </header>
-  <main id="main" class="wrap"><a class="back-link" href="/"><span aria-hidden="true">←</span> All notes</a>
+  <main id="main"><div class="wrap"><a class="back-link" href="/"><span aria-hidden="true">←</span> All notes</a>
 <article><header class="article-header"><div class="eyebrow">Archive</div><h1>Visualizing Loss Functions for Neural Networks: where are all the local minima?</h1><div class="article-meta"><span>By Mehrdad Yazdani</span><span class="meta-divider" aria-hidden="true"></span><time datetime="2016-12-23T19:57:34+00:00">December 23, 2016</time><span class="meta-divider" aria-hidden="true"></span><span>11 min read</span></div><div class="post-meta"></div></header>
 <div class="article-body">
 <p>In engineering, finance, and many other computational sciences, we often need to make estimations or decisions based on collected data. In machine learning, for example, we want to build a neural network that &#8220;decides&#8221; what object is in an image. In real estate finance, investors want to estimate the price of a home based on previous sold prices, number of rooms, and so on. Naturally, we want to make these decisions and estimations the &#8220;best&#8221; way possible.</p>
@@ -194,7 +196,7 @@ for k in range(100):
 <p><div data-shortcode="caption" id="attachment_405" style="width: 416px" class="wp-caption aligncenter"><a href="https://crude2refined.wordpress.com/wp-content/uploads/2016/12/mlp_relu_var_1e-1_test.gif"><img aria-describedby="caption-attachment-405" loading="lazy" data-attachment-id="405" data-permalink="https://crude2refined.wordpress.com/2016/12/23/visualizing-loss-functions-for-neural-networks-where-are-all-the-local-minima/mlp_relu_var_1e-1_test/" data-orig-file="https://crude2refined.wordpress.com/wp-content/uploads/2016/12/mlp_relu_var_1e-1_test.gif" data-orig-size="800,600" data-comments-opened="1" data-image-title="mlp_relu_var_1e-1_test" data-image-description="" data-image-caption="" data-large-file="https://crude2refined.wordpress.com/wp-content/uploads/2016/12/mlp_relu_var_1e-1_test.gif?w=800" class="wp-image-405" src="https://crude2refined.wordpress.com/wp-content/uploads/2016/12/mlp_relu_var_1e-1_test.gif" alt="mlp_relu_var_1e-1_test" width="406" height="304" srcset="https://crude2refined.wordpress.com/wp-content/uploads/2016/12/mlp_relu_var_1e-1_test.gif?w=406&amp;h=304 406w, https://crude2refined.wordpress.com/wp-content/uploads/2016/12/mlp_relu_var_1e-1_test.gif?w=150&amp;h=113 150w, https://crude2refined.wordpress.com/wp-content/uploads/2016/12/mlp_relu_var_1e-1_test.gif?w=300&amp;h=225 300w, https://crude2refined.wordpress.com/wp-content/uploads/2016/12/mlp_relu_var_1e-1_test.gif?w=768&amp;h=576 768w, https://crude2refined.wordpress.com/wp-content/uploads/2016/12/mlp_relu_var_1e-1_test.gif 800w" sizes="auto, (max-width: 406px) 100vw, 406px" /></a><p id="caption-attachment-405" class="wp-caption-text">The restricted loss functions for the same multilayer neural network as before, but here we are using the ReLU activation function.</p></div></p>
 <p>From here it appears that changing the activation function does not have an impact on introducing local minima. It is interesting to see however that the restricted loss function using the ReLU activation function yields a far more flat basin around its minimum. From an optimization perspective, this may yield to requiring less iterations to reach a low loss. In fact, in practice many have shown that ReLU activation functions converge faster than the hyperbolic tangent.</p>
 <p>Of course we do not suggest that this constitutes a formal proof, but it is still interesting that from our simulations it appears that the supposed &#8220;plethora&#8221; of local minima in neural networks (that used to be a classic criticism) are not easy to find.</p>
-<p class="source-note">Originally published on <a href="https://crude2refined.wordpress.com/2016/12/23/visualizing-loss-functions-for-neural-networks-where-are-all-the-local-minima/">Refined Computing</a>.</p><div class="article-end"><a href="/">← Back to all notes</a><button class="copy-link" type="button" data-copy-link>Copy link</button></div><span class="copy-status" role="status" aria-live="polite"></span></div></article></main>
+<p class="source-note">Originally published on <a href="https://crude2refined.wordpress.com/2016/12/23/visualizing-loss-functions-for-neural-networks-where-are-all-the-local-minima/">Refined Computing</a>.</p><div class="article-end"><a href="/">← Back to all notes</a><button class="copy-link" type="button" data-copy-link>Copy link</button></div><span class="copy-status" role="status" aria-live="polite"></span></div></article></div></main>
   <footer class="site-footer wrap">
     <span>© 2026 Mehrdad Yazdani</span>
     <span><a href="/feed.xml">RSS feed <span aria-hidden="true">↗</span></a><span class="footer-dot" aria-hidden="true">·</span><a href="https://github.com/myazdani/myazdani.github.io">Source <span aria-hidden="true">↗</span></a></span>

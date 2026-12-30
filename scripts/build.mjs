@@ -10,7 +10,9 @@ const name = 'Mehrdad Yazdani';
 const description = 'Interactive notes on markets, machine learning, and data.';
 const escape = value => String(value).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;').replaceAll("'", '&#39;');
 const template = await readFile(resolve(root, '_templates/base.html'), 'utf8');
-const scriptVersion = createHash('sha256').update(await readFile(resolve(root, 'assets/blog.js'))).digest('hex').slice(0, 12);
+const assetVersion = async file => createHash('sha256').update(await readFile(resolve(root, 'assets', file))).digest('hex').slice(0, 12);
+const styleVersion = await assetVersion('blog.css');
+const scriptVersion = await assetVersion('blog.js');
 const formatDate = date => new Intl.DateTimeFormat('en-US', { month:'long', day:'numeric', year:'numeric', timeZone:'UTC' }).format(new Date(date + 'T12:00:00Z'));
 const posts = [];
 for (const file of (await readdir(resolve(root, '_posts'))).sort()) {
@@ -29,7 +31,7 @@ for (const file of (await readdir(resolve(root, '_posts'))).sort()) {
 }
 posts.sort((a, b) => b.date.localeCompare(a.date) || a.slug.localeCompare(b.slug));
 const render = (body, { title='Notes & explorations — Mehrdad Yazdani', desc=description, path='/', type='website', extra='', active='notes', versionScript=false }={}) => {
-  const values = { page_title:escape(title), description:escape(desc), canonical:escape(base + path), og_type:type, extra_head:extra, script_version:versionScript?'?v='+scriptVersion:'', body, active_notes:active==='notes'?'aria-current="page"':'', active_about:active==='about'?'aria-current="page"':'' };
+  const values = { page_title:escape(title), description:escape(desc), canonical:escape(base + path), og_type:type, extra_head:extra, style_version:styleVersion, script_version:versionScript?'?v='+scriptVersion:'', body, active_notes:active==='notes'?'aria-current="page"':'', active_about:active==='about'?'aria-current="page"':'' };
   return template.replace(/\{\{(\w+)\}\}/g, (_, key) => { if (!(key in values)) throw new Error(`Unknown template key: ${key}`); return values[key]; }).replace(/[ \t]+$/gm, '');
 };
 const outputs = new Map();
@@ -47,22 +49,22 @@ const cardsFor = cardPosts => cardPosts.map(post => `<article class="post-card${
 </article>`).join('\n');
 const featuredPosts = posts.filter(post => !post.legacy);
 const archivePosts = posts.filter(post => post.legacy);
-const archiveRows = archivePosts.map(post => `<article class="archive-row"><time datetime="${post.date}">${formatDate(post.date)}</time><div><h3><a href="${post.url}">${escape(post.title)}</a></h3><p>${escape(post.description)}</p></div><a class="archive-arrow" href="${post.url}" aria-label="Read ${escape(post.title)}">↗</a></article>`).join('\n');
-output('index.html', render(`<section class="home-intro" aria-labelledby="home-title"><h1 id="home-title">Quickly Noted</h1></section>
-<section class="home-writing" aria-label="Recent posts"><div class="post-list">${cardsFor(featuredPosts)}</div></section>
-<section class="archive" aria-labelledby="archive-title"><div class="section-label"><h2 id="archive-title">Archive</h2><span>${archivePosts.length} posts</span></div><div class="archive-list">${archiveRows}</div></section>`, { title:`Quickly Noted | ${name}` }));
+const archiveRows = archivePosts.map(post => `<article class="archive-row"><time datetime="${post.date}">${formatDate(post.date)}</time><h3><a href="${post.url}">${escape(post.title)}</a></h3></article>`).join('\n');
+output('index.html', render(`<section class="home-intro wrap" aria-labelledby="home-title"><h1 id="home-title">Quickly Noted</h1></section>
+<section class="home-writing wrap" aria-label="Recent posts"><div class="post-list">${cardsFor(featuredPosts)}</div></section>
+<section class="archive wrap" id="archive" aria-labelledby="archive-title"><div class="section-label"><h2 id="archive-title">Archive</h2><span>${archivePosts.length} posts</span></div><div class="archive-list">${archiveRows}</div></section>`, { title:`Quickly Noted | ${name}` }));
 
 for (const post of posts) {
   const schema = { '@context':'https://schema.org', '@type':'BlogPosting', headline:post.title, description:post.description, datePublished:post.date, author:{ '@type':'Person', name, url:base + '/about/' }, mainEntityOfPage:base + post.url };
   const sharePreview = post.sharePreview && post.preview ? `<meta property="og:image" content="${escape(new URL(post.preview, base).href)}"><meta property="og:image:alt" content="${escape(post.preview_alt || post.title)}"><meta name="twitter:card" content="summary_large_image">` : '';
   const extra = `${sharePreview}<meta property="article:published_time" content="${post.publishedAt || `${post.date}T12:00:00-08:00`}"><script type="application/ld+json">${JSON.stringify(schema).replaceAll('<','\\u003c')}</script>`;
-  output(`posts/${post.slug}/index.html`, render(`<a class="back-link" href="/"><span aria-hidden="true">←</span> All notes</a>
+  output(`posts/${post.slug}/index.html`, render(`<div class="wrap"><a class="back-link" href="/"><span aria-hidden="true">←</span> All notes</a>
 <article><header class="article-header"><div class="eyebrow">${escape(post.tags.filter(t=>t!=='Interactive').join(' / '))}${post.tags.includes('Interactive')?' · An interactive essay':''}</div><h1>${escape(post.title)}</h1>${post.subtitle?`<p class="article-subtitle">${escape(post.subtitle)}</p>`:''}<div class="article-meta"><span>By ${name}</span><span class="meta-divider" aria-hidden="true"></span><time datetime="${post.publishedAt || post.date}">${formatDate(post.date)}</time><span class="meta-divider" aria-hidden="true"></span><span>${post.minutes} min read${post.project?' + interactive':''}</span></div><div class="post-meta">${post.legacy?'':tags(post)}</div></header>
-<div class="article-body">${post.html}${post.sourceURL?`<p class="source-note">Originally published on <a href="${escape(post.sourceURL)}">Refined Computing</a>.</p>`:''}<div class="article-end"><a href="/">← Back to all notes</a><button class="copy-link" type="button" data-copy-link>Copy link</button></div><span class="copy-status" role="status" aria-live="polite"></span></div></article>`, { title:`${post.title} — ${name}`, desc:post.description, path:post.url, type:'article', extra, versionScript:post.project==='/eci/' }));
+<div class="article-body">${post.html}${post.sourceURL?`<p class="source-note">Originally published on <a href="${escape(post.sourceURL)}">Refined Computing</a>.</p>`:''}<div class="article-end"><a href="/">← Back to all notes</a><button class="copy-link" type="button" data-copy-link>Copy link</button></div><span class="copy-status" role="status" aria-live="polite"></span></div></article></div>`, { title:`${post.title} — ${name}`, desc:post.description, path:post.url, type:'article', extra, versionScript:post.project==='/eci/' }));
 }
 
-output('about/index.html', render(`<article class="about"><h1>About</h1><p>I’m Mehrdad Yazdani. I work on machine learning and related areas.</p><h2>Links</h2><ul><li><a href="https://www.linkedin.com/in/yazdani">linkedin.com/in/yazdani</a></li><li><a href="https://github.com/myazdani">github.com/myazdani</a></li><li><a href="https://myazdani.github.io/tryit/">myazdani.github.io/tryit/</a></li></ul></article>`, { title:`About — ${name}`, path:'/about/', active:'about' }));
-output('404.html', render(`<section class="empty-page"><div class="eyebrow">404 / Page not found</div><h1>This page wandered off.</h1><p>You can find the latest notes and interactive projects on the homepage.</p><a href="/">Back to all notes →</a></section>`, { title:`Page not found — ${name}`, path:'/404.html', active:'' }));
+output('about/index.html', render(`<article class="about"><header class="wrap"><h1>About</h1><p>I’m Mehrdad Yazdani. I work on machine learning and related areas.</p></header><section class="about-links wrap"><h2>Links</h2><ul><li><a href="https://www.linkedin.com/in/yazdani">linkedin.com/in/yazdani</a></li><li><a href="https://github.com/myazdani">github.com/myazdani</a></li><li><a href="https://myazdani.github.io/tryit/">myazdani.github.io/tryit/</a></li></ul></section></article>`, { title:`About — ${name}`, path:'/about/', active:'about' }));
+output('404.html', render(`<section class="empty-page wrap"><div class="eyebrow">404 / Page not found</div><h1>This page wandered off.</h1><p>You can find the latest notes and interactive projects on the homepage.</p><a href="/">Back to all notes →</a></section>`, { title:`Page not found — ${name}`, path:'/404.html', active:'' }));
 
 const feedItems = posts.map(post => `<item><title>${escape(post.title)}</title><link>${base}${post.url}</link><guid isPermaLink="true">${base}${post.url}</guid><pubDate>${new Date(post.publishedAt || post.date+'T12:00:00Z').toUTCString()}</pubDate><description>${escape(post.description)}</description>${post.tags.map(tag=>`<category>${escape(tag)}</category>`).join('')}</item>`).join('\n');
 output('feed.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>${name} — Notes</title><link>${base}/</link><description>${escape(description)}</description><language>en-us</language><atom:link href="${base}/feed.xml" rel="self" type="application/rss+xml"/>${feedItems}</channel></rss>\n`);

@@ -3,12 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f8f7f4">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#201e1c">
   <meta name="description" content="The problem: you want to compute distances or you want to do a regression of some sort but your data is not numeric; it is words. How do we turn words into numbers so we can make computations? The aim of this post: give an overview of effective methods availab">
   <title>Crash 💥 notes for word embeddings, word2vec, GloVe, and all that — Mehrdad Yazdani</title>
   <link rel="canonical" href="https://myazdani.github.io/posts/crash-notes-for-word-embeddings-word2vec-glove-and-all-that/">
   <link rel="alternate" type="application/rss+xml" title="Mehrdad Yazdani: Quickly Noted" href="/feed.xml">
-  <link rel="stylesheet" href="/assets/blog.css">
+  <link rel="stylesheet" href="/assets/blog.css?v=a8387d7b8c6a">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Crash 💥 notes for word embeddings, word2vec, GloVe, and all that — Mehrdad Yazdani">
   <meta property="og:description" content="The problem: you want to compute distances or you want to do a regression of some sort but your data is not numeric; it is words. How do we turn words into numbers so we can make computations? The aim of this post: give an overview of effective methods availab">
@@ -23,10 +24,11 @@
     <a class="wordmark" href="/" aria-label="Mehrdad Yazdani, home">Mehrdad Yazdani</a>
     <nav class="site-nav" aria-label="Main navigation">
       <a href="/" aria-current="page">Notes</a>
+      <a href="/#archive">Archive</a>
       <a href="/about/" >About</a>
     </nav>
   </header>
-  <main id="main" class="wrap"><a class="back-link" href="/"><span aria-hidden="true">←</span> All notes</a>
+  <main id="main"><div class="wrap"><a class="back-link" href="/"><span aria-hidden="true">←</span> All notes</a>
 <article><header class="article-header"><div class="eyebrow">Archive</div><h1>Crash 💥 notes for word embeddings, word2vec, GloVe, and all that</h1><div class="article-meta"><span>By Mehrdad Yazdani</span><span class="meta-divider" aria-hidden="true"></span><time datetime="2022-10-22T03:07:15+00:00">October 22, 2022</time><span class="meta-divider" aria-hidden="true"></span><span>10 min read</span></div><div class="post-meta"></div></header>
 <div class="article-body">
 <p class="wp-block-paragraph"><strong>The problem:</strong> you want to compute distances or you want to do a regression of some sort but your data is not numeric; it is words. How do we turn words into numbers so we can make computations?</p>
@@ -304,7 +306,7 @@ sugary_drinks = ["pepsi", "sprite", "coke", "soda"]</code></p>
 
 
 <p class="wp-block-paragraph">How to get your hands on these beasts? <a href="https://huggingface.co/docs/transformers/index">HuggingFace</a> provides simple APIs to get the full embeddings of sentences which you can then use in the downstream task you actually care for. Transform away. </p>
-<p class="source-note">Originally published on <a href="https://crude2refined.wordpress.com/2022/10/22/crash-%f0%9f%92%a5-notes-for-word-embeddings-word2vec-glove-and-all-that/">Refined Computing</a>.</p><div class="article-end"><a href="/">← Back to all notes</a><button class="copy-link" type="button" data-copy-link>Copy link</button></div><span class="copy-status" role="status" aria-live="polite"></span></div></article></main>
+<p class="source-note">Originally published on <a href="https://crude2refined.wordpress.com/2022/10/22/crash-%f0%9f%92%a5-notes-for-word-embeddings-word2vec-glove-and-all-that/">Refined Computing</a>.</p><div class="article-end"><a href="/">← Back to all notes</a><button class="copy-link" type="button" data-copy-link>Copy link</button></div><span class="copy-status" role="status" aria-live="polite"></span></div></article></div></main>
   <footer class="site-footer wrap">
     <span>© 2026 Mehrdad Yazdani</span>
     <span><a href="/feed.xml">RSS feed <span aria-hidden="true">↗</span></a><span class="footer-dot" aria-hidden="true">·</span><a href="https://github.com/myazdani/myazdani.github.io">Source <span aria-hidden="true">↗</span></a></span>

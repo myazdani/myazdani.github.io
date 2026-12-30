@@ -3,12 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f8f7f4">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#201e1c">
   <meta name="description" content="We’ll discuss a simple trick to deal with the case where we have positive examples only and unlabeled examples that could be either positive or negative (or have been heavily mislabeled and can be treated as unlabeled). This is a type of semi-supervised learni">
   <title>Learning from noisy labels with positive unlabeled learning — Mehrdad Yazdani</title>
   <link rel="canonical" href="https://myazdani.github.io/posts/learning-from-noisy-labels-with-positive-unlabeled-learning/">
   <link rel="alternate" type="application/rss+xml" title="Mehrdad Yazdani: Quickly Noted" href="/feed.xml">
-  <link rel="stylesheet" href="/assets/blog.css">
+  <link rel="stylesheet" href="/assets/blog.css?v=a8387d7b8c6a">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Learning from noisy labels with positive unlabeled learning — Mehrdad Yazdani">
   <meta property="og:description" content="We’ll discuss a simple trick to deal with the case where we have positive examples only and unlabeled examples that could be either positive or negative (or have been heavily mislabeled and can be treated as unlabeled). This is a type of semi-supervised learni">
@@ -23,10 +24,11 @@
     <a class="wordmark" href="/" aria-label="Mehrdad Yazdani, home">Mehrdad Yazdani</a>
     <nav class="site-nav" aria-label="Main navigation">
       <a href="/" aria-current="page">Notes</a>
+      <a href="/#archive">Archive</a>
       <a href="/about/" >About</a>
     </nav>
   </header>
-  <main id="main" class="wrap"><a class="back-link" href="/"><span aria-hidden="true">←</span> All notes</a>
+  <main id="main"><div class="wrap"><a class="back-link" href="/"><span aria-hidden="true">←</span> All notes</a>
 <article><header class="article-header"><div class="eyebrow">Archive</div><h1>Learning from noisy labels with positive unlabeled learning</h1><div class="article-meta"><span>By Mehrdad Yazdani</span><span class="meta-divider" aria-hidden="true"></span><time datetime="2018-05-09T17:22:02+00:00">May 9, 2018</time><span class="meta-divider" aria-hidden="true"></span><span>7 min read</span></div><div class="post-meta"></div></header>
 <div class="article-body">
 <p>We&#8217;ll discuss a simple trick to deal with the case where we have positive examples only and unlabeled examples that could be either positive or negative (or have been heavily mislabeled and can be treated as unlabeled). This is a type of semi-supervised learning where we do not have access to the full labeled data set. The example in this post is demonstrated in <a href="https://drive.google.com/file/d/1oz8vr6xRT1e-_h0Jylxb8CwWxDDpuUSQ/view">this Google colab notebook</a>.</p>
@@ -57,7 +59,7 @@
 <p>In general we have <em>imbalanced </em>data. In the case of fraud for example, there are far less fraudulent transactions than legitimate transactions; otherwise banks would not bother  with the whole ordeal. Typically we deal with imbalanced data sets by doing cost sensitive learning where we weight the rare class more heavily to increase its representation when we minimize empirical risk or maximize likelihood.</p>
 <p>It turns out we can view the PU learning formulation as a special type of cost sensitive learning. The paper <a href="http://papers.nips.cc/paper/5509-analysis-of-learning-from-positive-and-unlabeled-data.pdf">&#8220;Analysis of Learning from Positive and Unlabeled Data&#8221;</a> by du Plessis and co take the cost sensitive learning view and show the limitations of PU learning using a convex cost function when not knowing the prior class distribution. In their paper and follow-up work they propose several cost functions that mitigate poor estimates of the prior class distributions.</p>
 <p>However, the simple trick of rescaling as suggested by Elkan and Noto is so simple that since you barely have to change anything in your workflow: just use the same classification pipelines you have in place and apply some re-scaling and viola! You are now solving semi-supervised learning problems!</p>
-<p class="source-note">Originally published on <a href="https://crude2refined.wordpress.com/2018/05/09/learning-from-noisy-labels-with-positive-unlabeled-learning/">Refined Computing</a>.</p><div class="article-end"><a href="/">← Back to all notes</a><button class="copy-link" type="button" data-copy-link>Copy link</button></div><span class="copy-status" role="status" aria-live="polite"></span></div></article></main>
+<p class="source-note">Originally published on <a href="https://crude2refined.wordpress.com/2018/05/09/learning-from-noisy-labels-with-positive-unlabeled-learning/">Refined Computing</a>.</p><div class="article-end"><a href="/">← Back to all notes</a><button class="copy-link" type="button" data-copy-link>Copy link</button></div><span class="copy-status" role="status" aria-live="polite"></span></div></article></div></main>
   <footer class="site-footer wrap">
     <span>© 2026 Mehrdad Yazdani</span>
     <span><a href="/feed.xml">RSS feed <span aria-hidden="true">↗</span></a><span class="footer-dot" aria-hidden="true">·</span><a href="https://github.com/myazdani/myazdani.github.io">Source <span aria-hidden="true">↗</span></a></span>

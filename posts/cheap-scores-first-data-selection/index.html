@@ -3,12 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f8f7f4">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#201e1c">
   <meta name="description" content="A study of cheaper CoLoR scoring through auxiliary-model ablations and a cascade that reranks a shortlist with the full scorer.">
   <title>Cheap Scores First: Cascading Ablated Auxiliary Models for Targeted Data Selection — Mehrdad Yazdani</title>
   <link rel="canonical" href="https://myazdani.github.io/posts/cheap-scores-first-data-selection/">
   <link rel="alternate" type="application/rss+xml" title="Mehrdad Yazdani: Quickly Noted" href="/feed.xml">
-  <link rel="stylesheet" href="/assets/blog.css">
+  <link rel="stylesheet" href="/assets/blog.css?v=a8387d7b8c6a">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Cheap Scores First: Cascading Ablated Auxiliary Models for Targeted Data Selection — Mehrdad Yazdani">
   <meta property="og:description" content="A study of cheaper CoLoR scoring through auxiliary-model ablations and a cascade that reranks a shortlist with the full scorer.">
@@ -23,10 +24,11 @@
     <a class="wordmark" href="/" aria-label="Mehrdad Yazdani, home">Mehrdad Yazdani</a>
     <nav class="site-nav" aria-label="Main navigation">
       <a href="/" aria-current="page">Notes</a>
+      <a href="/#archive">Archive</a>
       <a href="/about/" >About</a>
     </nav>
   </header>
-  <main id="main" class="wrap"><a class="back-link" href="/"><span aria-hidden="true">←</span> All notes</a>
+  <main id="main"><div class="wrap"><a class="back-link" href="/"><span aria-hidden="true">←</span> All notes</a>
 <article><header class="article-header"><div class="eyebrow">Machine learning / Data selection / Research</div><h1>Cheap Scores First: Cascading Ablated Auxiliary Models for Targeted Data Selection</h1><p class="article-subtitle">A two-stage filter for choosing LLM training data</p><div class="article-meta"><span>By Mehrdad Yazdani</span><span class="meta-divider" aria-hidden="true"></span><time datetime="2026-12-12T12:00:00-08:00">December 12, 2026</time><span class="meta-divider" aria-hidden="true"></span><span>2 min read</span></div><div class="post-meta"><span class="tag">Machine learning</span> <span class="tag">Data selection</span> <span class="tag">Research</span></div></header>
 <div class="article-body"><p>Selecting useful training examples for a language model can require scoring a huge candidate pool. CoLoR-Filter uses a pair of small auxiliary language models to estimate how useful each sequence is for a downstream task. Running both models over every candidate can itself become a bottleneck.</p>
 <p>This project asks whether a cheaper, ablated version of the auxiliary models can make the first pass, while the full scorer makes the final decisions.</p>
@@ -38,7 +40,7 @@
 <p><img src="/assets/data-selection-cascade.webp" alt="Books validation loss comparing hard-positive-only selection, the cascade, and a mixture control"></p>
 <p>The results are promising, but this is an initial study rather than a scaling claim. The cost and quality trade-off still needs validation across larger candidate pools, downstream tasks, and multi-stage cascades. The manuscript is currently marked as under review at COLM 2026.</p>
 <p><a href="/data-selection-site/">Research note</a> · <a href="/data-selection-site/colm2026-paper.pdf">Working paper (PDF)</a> · <a href="https://github.com/myazdani/myazdani.github.io/tree/master/data-selection-site">Source on GitHub</a> · <a href="https://arxiv.org/abs/2406.10670">CoLoR-Filter paper</a></p>
-<div class="article-end"><a href="/">← Back to all notes</a><button class="copy-link" type="button" data-copy-link>Copy link</button></div><span class="copy-status" role="status" aria-live="polite"></span></div></article></main>
+<div class="article-end"><a href="/">← Back to all notes</a><button class="copy-link" type="button" data-copy-link>Copy link</button></div><span class="copy-status" role="status" aria-live="polite"></span></div></article></div></main>
   <footer class="site-footer wrap">
     <span>© 2026 Mehrdad Yazdani</span>
     <span><a href="/feed.xml">RSS feed <span aria-hidden="true">↗</span></a><span class="footer-dot" aria-hidden="true">·</span><a href="https://github.com/myazdani/myazdani.github.io">Source <span aria-hidden="true">↗</span></a></span>

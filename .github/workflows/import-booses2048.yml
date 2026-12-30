@@ -1,0 +1,25 @@
+name: Import Booses2048
+on:
+  push:
+    branches: [master]
+    paths: ['.github/workflows/import-booses2048.yml']
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Import and verify the published game files
+        run: |
+          set -eu
+          test ! -e booses2048
+          git fetch --depth=1 --no-tags https://github.com/myazdani/booses2048.git gh-pages
+          test "$(git rev-parse FETCH_HEAD)" = "c7b6b818e8996c6742d7f68befbf980bc700066c"
+          git read-tree --prefix=booses2048/ FETCH_HEAD
+          tree=$(git write-tree)
+          test "$(git rev-parse "$tree:booses2048")" = "e26c14f450eadb9796cd8ff5b72d66a9c00bf078"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Preserve the published booses2048 game at c7b6b818e8996c6742d7f68befbf980bc700066c"
+          git push origin HEAD:master

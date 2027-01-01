@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Javad Massih · 1972 | Painting comparison</title>
+<link rel="canonical" href="https://myazdani.github.io/javad-massih-paintings/compare/">
+<meta name="theme-color" content="#f8f7f4">
+<meta name="description" content="Compare five photographs of Javad Massih’s 1972 paintings with their AI redraws.">
+<meta property="og:title" content="Javad Massih · 1972 | Painting comparison">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://myazdani.github.io/javad-massih-paintings/compare/">
+<meta property="og:image" content="https://myazdani.github.io/javad-massih-paintings/compare/assets/05.webp">
+<meta property="og:image:alt" content="AI redraw of the 1972 painting with pink stars and a central mask">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f8f7f4;color:#25231f;font:15px system-ui,-apple-system,sans-serif}main{width:min(1160px,95%);margin:0 auto;padding:clamp(14px,3vh,38px) 0 30px}
+header,nav,.modes,.canvases{display:flex;align-items:center;justify-content:center}
+header{justify-content:space-between;gap:15px;margin-bottom:20px;flex-wrap:wrap}
+h1{font-weight:500;letter-spacing:-.035em;font-size:clamp(23px,3.5vw,32px);margin:0}
+.modes{padding:3px;background:#eae8e2;border-radius:9px;gap:2px}
+button{appearance:none;cursor:pointer;color:inherit;font:inherit;border:0;background:none;padding:0}
+.modes button{padding:10px 14px;font-size:13px;line-height:1.2;letter-spacing:-.01em;border-radius:6px}
+.modes button[aria-pressed=true]{background:#25231f;color:white}
+button:focus-visible,figure:focus-within{outline:2px solid #3566a5;outline-offset:3px}
+.stage{--r:0.73;--avail:calc(100svh - 280px);--high:clamp(390px,var(--avail),920px);--wide:100%;--pos:50%;--gap:clamp(8px,2vw,30px)}
+.canvases{gap:var(--gap)}
+figure{position:relative;margin:0;width:min(var(--wide),calc(var(--r)*var(--high)));aspect-ratio:var(--r);box-shadow:0 6px 16px #20160b10,0 2px 4px #20160b18}
+.layer{position:absolute;inset:0;overflow:hidden}
+.layer img{display:block;position:absolute;top:0;left:0;user-select:none;-webkit-user-drag:none}
+#photoframe,.photo #ai,.redraw #photo,.together #photo,.divider,input,.labels{display:none}
+.split #photo{clip-path:inset(0 calc(100% - var(--pos)) 0 0)}
+.split #compare{overflow:hidden}
+.split .divider{position:absolute;display:block;left:var(--pos);top:0;width:2px;transform:translateX(-50%);bottom:0;background:#fff;box-shadow:0 0 3px #0008;pointer-events:none}
+.divider:after{content:"↔";display:grid;place-items:center;font-size:20px;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:37px;height:37px;border-radius:50%;background:white;box-shadow:0 1px 6px #0005}
+.split input{display:block;position:absolute;inset:0;margin:0;width:100%;height:100%;cursor:ew-resize;opacity:0;touch-action:pan-y pinch-zoom}
+.together #photoframe{display:block}
+.together{--wide:calc((100% - var(--gap))/2)}
+.together .labels,.split .labels{width:min(100%,calc(var(--r)*var(--high)*2 + var(--gap)));display:flex;margin:12px auto 0;gap:var(--gap);justify-content:center;font-size:13px;color:#5d584f}
+.labels span{text-align:center;flex:1}
+.split .labels{width:min(100%,calc(var(--r)*var(--high)));gap:0}
+.split .labels span:first-child{text-align:left}.split .labels span:last-child{text-align:right}
+nav{gap:clamp(7px,1.4vw,16px);margin:24px auto 0}
+nav button{display:grid;grid-template-columns:minmax(0,1fr);place-items:center;width:min(15.2vw,78px);height:min(17.6vw,84px);opacity:.68;padding:4px}
+nav button[aria-pressed=true]{opacity:1;outline:1.5px solid #352f27;outline-offset:2px}
+nav img{width:100%;max-width:100%;max-height:100%;object-fit:contain;min-width:0;min-height:0;height:min(15vw,76px)}
+#counter{text-align:center;color:#635f58;font-size:13px;margin:13px 0 0;font-variant-numeric:tabular-nums}
+@media(max-width:800px){header{justify-content:center;gap:13px;margin-bottom:16px}h1{text-align:center;width:100%}.modes{width:min(100%,410px)}.modes button{padding:10px 6px;flex:auto;font-size:clamp(11px,3.2vw,13px)}.stage{--avail:calc(100svh - 278px)}}
+@media(max-height:540px) and (orientation:landscape){.stage{--high:78svh}header{justify-content:space-between;gap:0}h1{width:auto}main{padding-top:6px}}
+</style>
+</head>
+<body>
+<main>
+<header><h1>Javad Massih - 1972</h1>
+<div class="modes" role="group" aria-label="View">
+<button data-mode="photo">Gallery photo</button><button data-mode="redraw">AI redraw</button><button data-mode="split">Slider</button><button data-mode="together">Side by side</button>
+</div></header>
+<div class="stage redraw">
+<div class="canvases">
+<figure id="photoframe"><div class="layer"><img id="paired" alt=""></div></figure>
+<figure id="compare">
+<div id="ai" class="layer"><img id="new" alt=""></div>
+<div id="photo" class="layer"><img id="old" alt=""></div>
+<div class="divider"></div><input aria-label="Drag to compare gallery photo on the left and AI redraw on the right" type="range" min="0" max="100" step="1" value="50">
+</figure>
+</div>
+<div class="labels"><span>Gallery photo</span><span>AI redraw</span></div>
+</div>
+<nav aria-label="Choose a painting"></nav>
+<p id="counter" aria-live="polite"></p>
+</main>
+<script>
+const works=[
+  {
+    "w": 864,
+    "h": 1184,
+    "aw": 1080,
+    "ah": 1456,
+    "frame": [
+      30,
+      30,
+      1019,
+      1396
+    ],
+    "label": "Red, black and blue curves",
+    "photo": "../assets/01.webp",
+    "ai": "assets/01.webp"
+  },
+  {
+    "w": 840,
+    "h": 1094,
+    "aw": 1107,
+    "ah": 1421,
+    "frame": [
+      18,
+      19,
+      1071,
+      1383
+    ],
+    "label": "Colored spirals and silver circles",
+    "photo": "../assets/02.webp",
+    "ai": "assets/02.webp"
+  },
+  {
+    "w": 888,
+    "h": 1066,
+    "aw": 1150,
+    "ah": 1367,
+    "frame": [
+      27,
+      27,
+      1096,
+      1314
+    ],
+    "label": "Faces and a grid of symbols",
+    "photo": "../assets/03.webp",
+    "ai": "assets/03.webp"
+  },
+  {
+    "w": 912,
+    "h": 1180,
+    "aw": 1110,
+    "ah": 1417,
+    "frame": [
+      31,
+      31,
+      1048,
+      1356
+    ],
+    "label": "Red and blue concentric rings",
+    "photo": "../assets/04.webp",
+    "ai": "assets/04.webp"
+  },
+  {
+    "w": 1112,
+    "h": 862,
+    "aw": 1415,
+    "ah": 1112,
+    "frame": [
+      33,
+      32,
+      1349,
+      1048
+    ],
+    "label": "Pink stars and angular face",
+    "photo": "../assets/05.webp",
+    "ai": "assets/05.webp"
+  }
+];
+const get=q=>document.querySelector(q),stage=get('.stage'),range=get('input'),nav=get('nav'),modes=Array.from(document.querySelectorAll('[data-mode]'));
+let active=0;
+function mode(m){
+ stage.className='stage '+m;
+ modes.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===m)));
+ if(m==='split') slide(50);
+}
+function slide(v){range.value=v;stage.style.setProperty('--pos',range.value+'%')}
+function show(i){
+ active=(i+works.length)%works.length;
+ const w=works[active];
+ stage.style.setProperty('--r',String(w.w/w.h));
+ const pair=get('#paired'),p=get('#old'),a=get('#new');
+ p.src=pair.src=w.photo;
+ p.alt=pair.alt='Gallery photo, '+w.label;
+ a.src=w.ai;a.alt='AI redraw, '+w.label;
+ const [x,y,width,height]=w.frame;
+ // Match outer frame edges so the divider compares both images at the same scale.
+ Object.assign(a.style,{left:-100*x/width+'%',top:-100*y/height+'%',width:100*w.aw/width+'%',height:100*w.ah/height+'%'});
+ for(const im of [p,pair]) Object.assign(im.style,{width:'100%',height:'100%'});
+ Array.from(nav.children).forEach((b,j)=>b.setAttribute('aria-pressed',String(j===active)));
+ get('#counter').textContent='0'+(active+1)+'  /  05';
+}
+works.forEach((w,i)=>{
+ const b=document.createElement('button'),thumb=new Image();
+ thumb.src=w.ai;thumb.alt=w.label;b.append(thumb);b.onclick=()=>show(i);nav.append(b);
+});
+modes.forEach(b=>b.onclick=()=>mode(b.dataset.mode));
+range.oninput=()=>slide(range.value);
+function move(e){const r=range.getBoundingClientRect();slide(100*(e.clientX-r.left)/r.width)}
+range.onpointerdown=e=>{if(e.button!==0)return;e.preventDefault();range.focus({preventScroll:true});range.setPointerCapture(e.pointerId);move(e)};
+range.onpointermove=e=>{if(range.hasPointerCapture(e.pointerId))move(e)};
+document.onkeydown=e=>{if(e.target===range)return;if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();show(active+(e.key==='ArrowLeft'?-1:1))}};
+mode('redraw');show(0);
+</script></body></html>

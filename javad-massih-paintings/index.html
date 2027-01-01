@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f7f4">
+  <title>Javad Massih - 1972</title>
+  <link rel="canonical" href="https://myazdani.github.io/javad-massih-paintings/">
+  <meta property="og:title" content="Javad Massih - 1972">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://myazdani.github.io/javad-massih-paintings/">
+  <meta property="og:image" content="https://myazdani.github.io/javad-massih-paintings/assets/05.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <style>
+    :root { color-scheme:light; background:#f8f7f4; color:#242321; }
+    body { margin:0; font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
+    main { width:min(100% - 48px,1120px); margin:auto; padding-bottom:72px; }
+    h1 { font-size:32px; font-weight:500; letter-spacing:-.035em; margin:38px 0 24px; }
+    /* Each framed image takes a share of the row proportional to its width at equal height. */
+    .gallery { display:flex; flex-wrap:wrap; gap:0 24px; }
+    .gallery span { flex-basis:100%; height:32px; }
+    .narrow { display:none; }
+    a { flex:var(--ratio) 1 0; min-width:0; cursor:zoom-in; }
+    img { display:block; width:100%; height:auto; }
+    a img { box-shadow:0 3px 6px #271a0e18,0 9px 20px #271a0e0a; transition:transform .36s ease; }
+    @media (hover:hover) { a:hover img { transform:scale(1.015); } }
+    :focus-visible { outline:2px solid currentColor; outline-offset:4px; }
+    html:has(dialog[open]) { overflow:hidden; }
+    dialog { padding:0; border:0; width:100%; max-width:none; height:100%; max-height:none; background:transparent; overflow:hidden; color:#fff; }
+    dialog::backdrop { background:#121210f2; backdrop-filter:blur(7px); }
+    dialog[open] { display:grid; grid-template:minmax(0,1fr) / minmax(0,1fr); place-items:center; }
+    dialog img { width:auto; max-width:calc(100% - 144px); max-height:94vh; max-height:94dvh; touch-action:pan-y pinch-zoom; }
+    button { position:absolute; display:grid; place-items:center; color:inherit; background:#18181599; border:1px solid #ffffff55; border-radius:50%; width:44px; height:44px; padding:0; cursor:pointer; }
+    button:hover { background:#41413e; }
+    svg { width:22px; height:22px; fill:none; stroke:currentColor; stroke-width:1.6; }
+    #close { top:16px; right:16px; }
+    #prev, #next { top:calc(50% - 22px); }
+    #prev { left:16px; }
+    #next { right:16px; }
+    @media (max-width:760px) {
+      main { width:min(100% - 28px,560px); padding-bottom:38px; }
+      h1 { font-size:clamp(24px,7vw,32px); margin:28px 0 22px; }
+      .gallery { column-gap:12px; }
+      .gallery span { height:20px; }
+      .wide { display:none; }
+      .narrow { display:block; }
+    }
+    @media (max-width:760px) and (orientation:portrait) {
+      dialog img { max-width:calc(100% - 16px); max-height:calc(100dvh - 156px); }
+      #prev, #next { top:auto; bottom:max(20px,env(safe-area-inset-bottom)); }
+      #prev { left:calc(50% - 62px); }
+      #next { right:calc(50% - 62px); }
+    }
+    @media (prefers-reduced-motion:reduce) { a img { transition:none; } }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Javad Massih - 1972</h1>
+    <div class="gallery">
+      <a href="assets/01.webp" style="--ratio:0.72973">
+        <img src="assets/01.webp" width="864" height="1184" alt="Red and black curves above a sweeping blue form">
+      </a>
+      <a href="assets/02.webp" style="--ratio:0.76782">
+        <img src="assets/02.webp" width="840" height="1094" alt="Colorful spirals, silver circles and starbursts">
+      </a>
+      <span class="narrow" aria-hidden="true"></span>
+      <a href="assets/03.webp" style="--ratio:0.83302">
+        <img src="assets/03.webp" width="888" height="1066" alt="A procession of small faces against deep blue and a grid of symbols">
+      </a>
+      <span class="wide" aria-hidden="true"></span>
+      <a href="assets/04.webp" style="--ratio:0.77288">
+        <img src="assets/04.webp" width="912" height="1180" alt="Red and blue concentric rings with yellow and green shapes">
+      </a>
+      <span class="narrow" aria-hidden="true"></span>
+      <a href="assets/05.webp" style="--ratio:1.29002">
+        <img src="assets/05.webp" width="1112" height="862" alt="Pink stars and a central mask among bands of blue, green and peach">
+      </a>
+    </div>
+  </main>
+  <dialog aria-label="Javad Massih - 1972">
+    <img alt="">
+    <button id="close" aria-label="Close" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+    <button id="prev" aria-label="Previous painting"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4l-8 8 8 8"/></svg></button>
+    <button id="next" aria-label="Next painting"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4l8 8-8 8"/></svg></button>
+  </dialog>
+  <script>
+    const links = [...document.querySelectorAll('.gallery a')];
+    const viewer = document.querySelector('dialog');
+    const image = viewer.querySelector('img');
+    let active = 0;
+    function show(index) {
+      active = (index + links.length) % links.length;
+      image.src = links[active].href;
+      image.alt = links[active].querySelector('img').alt;
+    }
+    links.forEach((link, i) => link.addEventListener('click', event => {
+      if (!viewer.showModal || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      show(i);
+      viewer.showModal();
+    }));
+    viewer.querySelector('#close').onclick = () => viewer.close();
+    viewer.querySelector('#prev').onclick = () => show(active - 1);
+    viewer.querySelector('#next').onclick = () => show(active + 1);
+    viewer.onclick = event => { if (event.target === viewer) viewer.close(); };
+    viewer.onkeydown = event => {
+      if (event.key === 'ArrowLeft') show(active - 1);
+      if (event.key === 'ArrowRight') show(active + 1);
+    };
+    let start;
+    image.ontouchstart = e => { start = e.touches.length === 1 ? e.touches[0] : null; };
+    image.ontouchcancel = () => { start = null; };
+    image.ontouchend = e => {
+      if (!start || e.touches.length) return;
+      const dx = e.changedTouches[0].clientX - start.clientX;
+      const dy = e.changedTouches[0].clientY - start.clientY;
+      start = null;
+      if (Math.abs(dx) > Math.max(45, Math.abs(dy) * 1.2)) show(active + (dx < 0 ? 1 : -1));
+    };
+  </script>
+</body>
+</html>
